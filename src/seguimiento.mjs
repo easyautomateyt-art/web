@@ -8,6 +8,6 @@ export default {
   googleAds: e.GOOGLE_ADS_ID || '', // Google Ads · «AW-XXXXXXXXXX» (Objetivos › Conversiones › etiqueta de Google)
   googleAdsLead: e.GOOGLE_ADS_LEAD || '', // Etiqueta de la conversión «Solicitud de demo» · lo que va después de la barra en «AW-XXXXXXXXXX/AbCdEf»
   googleAdsContact: e.GOOGLE_ADS_CONTACT || '', // Etiqueta de la conversión «Contacto» (opcional)
-  metaPixel: e.META_PIXEL_ID || '', // Píxel de Meta (Facebook e Instagram) · número de 15-16 cifras
+  metaPixel: e.META_PIXEL_ID || '1665204582009479', // Píxel de Meta (Facebook e Instagram) · número de 15-16 cifras
   gtm: e.GTM_ID || '', // Google Tag Manager · «GTM-XXXXXXX» (opcional: si se usa, las etiquetas se montan allí con los eventos del dataLayer)
 };
