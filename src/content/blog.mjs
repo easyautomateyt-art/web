@@ -65,6 +65,41 @@ ${tabla(['Quién', 'Fecha anterior', 'Fecha vigente'], [
 ${aviso('Este artículo es informativo y no sustituye el consejo de tu asesoría fiscal. Lo revisamos cuando cambia la norma.')}
 ${cta('¿Quieres ver cómo quedan tus tickets con VeriFactu?', 'Te lo enseñamos con los servicios y los precios de tu propio salón.', 'Solicitar demo gratuita')}`,
       },
+      {
+        key: 'ausencias', slug: 'reducir-citas-que-no-se-presentan', cat: 'Agenda', date: '2026-12-06', updated: '2026-12-06', mins: 6, color: 'peach',
+        title: 'Cómo reducir las citas que no se presentan en tu salón',
+        seoTitle: 'Cómo reducir las citas que no se presentan',
+        desc: 'Siete medidas para que tus clientas no falten a la cita: recordatorios por WhatsApp, confirmación en un toque, señal al reservar y una política de cancelación clara.',
+        body: `
+<p class="post-lead">Un hueco de hora y media a las seis de la tarde no se recupera: ya no da tiempo a llenarlo y la profesional está pagada igual. La mayoría de las ausencias no son mala fe, son olvidos y cambios de última hora que nadie avisó. Eso tiene arreglo.</p>
+<h2>Primero, mide cuánto te cuesta</h2>
+<p>Antes de cambiar nada, cuenta durante un mes las citas a las que no vino nadie y multiplícalas por el precio medio de esos servicios. Añade las cancelaciones con menos de un día, que casi nunca se vuelven a llenar. Con ese número delante es más fácil decidir qué medidas merecen la pena y explicárselas al equipo.</p>
+<p>Fíjate también en el patrón: qué servicios, qué días y si son clientas nuevas o de siempre. Lo habitual es que se concentren en las citas largas, en las primeras visitas y en las reservas hechas con mucha antelación.</p>
+<h2>1. Recuerda la cita por donde tu clienta sí mira</h2>
+<p>Un correo se queda sin abrir y un SMS se confunde con publicidad. El WhatsApp se lee. Un <a href="{f:avisos}">recordatorio automático por WhatsApp</a> el día antes, con la hora, el servicio y quién la atiende, evita la mayoría de los olvidos sin que nadie del equipo tenga que escribir un solo mensaje.</p>
+<h2>2. Pide confirmación en un toque</h2>
+<p>El recordatorio tiene que poder contestarse: «Confirmo» o «No puedo ir». Quien no puede venir te lo dice el día antes, cuando todavía puedes ofrecer ese hueco a otra persona, y no a la hora de la cita.</p>
+<h2>3. Pónselo fácil para cambiar la cita</h2>
+<p>Mucha gente no avisa porque le da apuro llamar o porque es de noche. Si puede cambiar o cancelar ella sola desde <a href="{f:app}">tu app</a> o desde el enlace del recordatorio, dentro del plazo que tú decidas, lo hace. Una cita movida es mucho mejor que una silla vacía.</p>
+<h2>4. Cobra una señal en las citas que más duelen</h2>
+<p>No hace falta pedir señal para un corte de caballero. Sí para lo que te bloquea media tarde: color, mechas, tratamientos largos, láser, novias. Con la <a href="{f:reserva}">reserva online con señal</a>, la clienta paga una parte al reservar y esa cantidad se descuenta el día de la cita. Quien ha pagado no se olvida.</p>
+<p>Puedes ser selectiva: señal solo para ciertos servicios, solo para clientas nuevas o solo a partir de un importe.</p>
+<h2>5. Escribe tu política de cancelación y enséñala</h2>
+<p>Dos líneas bastan: con cuánta antelación se puede cancelar sin coste y qué pasa con la señal si no se avisa. Lo importante es que se vea <strong>antes</strong> de reservar y que se repita en la confirmación. Una norma que la clienta descubre cuando ya ha faltado solo genera discusiones.</p>
+<h2>6. Habla a cada clienta en su idioma</h2>
+<p>En zonas con turismo o con clientela extranjera, un recordatorio que no se entiende es un recordatorio que no existe. Que cada aviso llegue <a href="{f:avisos}">en el idioma de la clienta</a> evita malentendidos con la hora, la dirección y las condiciones.</p>
+<h2>7. Apunta quién falta y actúa con criterio</h2>
+<p>Marca la ausencia en la <a href="{f:clientes}">ficha de la clienta</a>. A la primera, un mensaje amable. Si se repite, pide señal siempre a esa persona o deja de darle las horas más solicitadas. Así proteges la agenda sin castigar a quien nunca falla.</p>
+<h2>Y cuando aun así queda un hueco</h2>
+<ul>
+<li>Ten localizadas a las clientas que pidieron una hora que no había y avísalas en cuanto se libere.</li>
+<li>Publica el hueco en tus historias de Instagram con el enlace de reserva.</li>
+<li>Aprovecha ese rato para lo que nunca hay tiempo: pedidos, redes o formación del equipo.</li>
+</ul>
+<h2>Por dónde empezar</h2>
+<p>Si solo vas a hacer una cosa esta semana, que sea el recordatorio por WhatsApp con confirmación. Si vas a hacer dos, añade la señal en los servicios largos. Son las dos medidas que antes se notan en la agenda.</p>
+${cta('¿Quieres ver los recordatorios y la señal funcionando?', 'Te lo enseñamos con los servicios y los horarios de tu propio salón.', 'Solicitar demo gratuita')}`,
+      },
     ],
   },
   ca: {
@@ -125,6 +160,41 @@ ${tabla(['Qui', 'Data anterior', 'Data vigent'], [
 <p>Un full de càlcul que només serveix per escriure i imprimir la factura és en una zona grisa; si fa càlculs i desa les dades, es considera un sistema de facturació i hauria de complir. Per a un negoci amb caixa diària no és una opció realista.</p>
 ${aviso('Aquest article és informatiu i no substitueix el consell de la teva assessoria fiscal. El revisem quan canvia la norma.')}
 ${cta('Vols veure com queden els teus tiquets amb VeriFactu?', 'T’ho ensenyem amb els serveis i els preus del teu propi saló.', 'Sol·licitar demo gratuïta')}`,
+      },
+      {
+        key: 'ausencias', slug: 'reduir-cites-que-no-es-presenten', cat: 'Agenda', date: '2026-12-06', updated: '2026-12-06', mins: 6, color: 'peach',
+        title: 'Com reduir les cites que no es presenten al teu saló',
+        seoTitle: 'Com reduir les cites que no es presenten',
+        desc: 'Set mesures perquè les teves clientes no fallin a la cita: recordatoris per WhatsApp, confirmació en un toc, paga i senyal en reservar i una política de cancel·lació clara.',
+        body: `
+<p class="post-lead">Un forat d’hora i mitja a les sis de la tarda no es recupera: ja no hi ha temps d’omplir-lo i la professional cobra igual. La majoria de les absències no són mala fe, són oblits i canvis d’última hora que ningú ha avisat. Això té solució.</p>
+<h2>Primer, mesura quant et costa</h2>
+<p>Abans de canviar res, compta durant un mes les cites a què no va venir ningú i multiplica-les pel preu mitjà d’aquests serveis. Afegeix-hi les cancel·lacions amb menys d’un dia, que gairebé mai es tornen a omplir. Amb aquest número al davant és més fàcil decidir quines mesures valen la pena i explicar-les a l’equip.</p>
+<p>Fixa’t també en el patró: quins serveis, quins dies i si són clientes noves o de sempre. El més habitual és que es concentrin en les cites llargues, en les primeres visites i en les reserves fetes amb molta antelació.</p>
+<h2>1. Recorda la cita per on la teva clienta sí que mira</h2>
+<p>Un correu es queda sense obrir i un SMS es confon amb publicitat. El WhatsApp es llegeix. Un <a href="{f:avisos}">recordatori automàtic per WhatsApp</a> el dia abans, amb l’hora, el servei i qui l’atén, evita la majoria dels oblits sense que ningú de l’equip hagi d’escriure ni un sol missatge.</p>
+<h2>2. Demana confirmació en un toc</h2>
+<p>El recordatori s’ha de poder contestar: «Confirmo» o «No hi puc anar». Qui no pot venir t’ho diu el dia abans, quan encara pots oferir aquest forat a una altra persona, i no a l’hora de la cita.</p>
+<h2>3. Posa-li fàcil canviar la cita</h2>
+<p>Molta gent no avisa perquè li fa cosa trucar o perquè és de nit. Si pot canviar o cancel·lar ella sola des de <a href="{f:app}">la teva app</a> o des de l’enllaç del recordatori, dins del termini que tu decideixis, ho fa. Una cita moguda és molt millor que una cadira buida.</p>
+<h2>4. Cobra paga i senyal a les cites que més mal fan</h2>
+<p>No cal demanar paga i senyal per a un tall de cavaller. Sí per al que et bloqueja mitja tarda: color, metxes, tractaments llargs, làser, núvies. Amb la <a href="{f:reserva}">reserva online amb paga i senyal</a>, la clienta paga una part en reservar i aquesta quantitat es descompta el dia de la cita. Qui ha pagat no se n’oblida.</p>
+<p>Pots ser selectiva: paga i senyal només per a certs serveis, només per a clientes noves o només a partir d’un import.</p>
+<h2>5. Escriu la teva política de cancel·lació i ensenya-la</h2>
+<p>Amb dues línies n’hi ha prou: amb quanta antelació es pot cancel·lar sense cost i què passa amb la paga i senyal si no s’avisa. L’important és que es vegi <strong>abans</strong> de reservar i que es repeteixi a la confirmació. Una norma que la clienta descobreix quan ja ha fallat només genera discussions.</p>
+<h2>6. Parla a cada clienta en el seu idioma</h2>
+<p>En zones amb turisme o amb clientela estrangera, un recordatori que no s’entén és un recordatori que no existeix. Que cada avís arribi <a href="{f:avisos}">en l’idioma de la clienta</a> evita malentesos amb l’hora, l’adreça i les condicions.</p>
+<h2>7. Apunta qui falla i actua amb criteri</h2>
+<p>Marca l’absència a la <a href="{f:clientes}">fitxa de la clienta</a>. A la primera, un missatge amable. Si es repeteix, demana sempre paga i senyal a aquesta persona o deixa de donar-li les hores més sol·licitades. Així protegeixes l’agenda sense castigar qui no falla mai.</p>
+<h2>I quan tot i així queda un forat</h2>
+<ul>
+<li>Tingues localitzades les clientes que van demanar una hora que no hi havia i avisa-les tan bon punt s’alliberi.</li>
+<li>Publica el forat a les teves històries d’Instagram amb l’enllaç de reserva.</li>
+<li>Aprofita aquesta estona per al que mai hi ha temps: comandes, xarxes o formació de l’equip.</li>
+</ul>
+<h2>Per on començar</h2>
+<p>Si només has de fer una cosa aquesta setmana, que sigui el recordatori per WhatsApp amb confirmació. Si n’has de fer dues, afegeix-hi la paga i senyal als serveis llargs. Són les dues mesures que abans es noten a l’agenda.</p>
+${cta('Vols veure els recordatoris i la paga i senyal funcionant?', 'T’ho ensenyem amb els serveis i els horaris del teu propi saló.', 'Sol·licitar demo gratuïta')}`,
       },
     ],
   },
