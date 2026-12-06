@@ -4,7 +4,7 @@
 // También se pueden dar como variables de entorno al construir (GA4_ID, GOOGLE_ADS_ID, GOOGLE_ADS_LEAD, GOOGLE_ADS_CONTACT, META_PIXEL_ID, GTM_ID).
 const e = process.env;
 export default {
-  ga4: e.GA4_ID || '', // Google Analytics 4 · «G-XXXXXXXXXX» (Administrar › Flujos de datos)
+  ga4: e.GA4_ID || 'G-RJ12PGR3Q8', // Google Analytics 4 · «G-XXXXXXXXXX» (Administrar › Flujos de datos)
   googleAds: e.GOOGLE_ADS_ID || '', // Google Ads · «AW-XXXXXXXXXX» (Objetivos › Conversiones › etiqueta de Google)
   googleAdsLead: e.GOOGLE_ADS_LEAD || '', // Etiqueta de la conversión «Solicitud de demo» · lo que va después de la barra en «AW-XXXXXXXXXX/AbCdEf»
   googleAdsContact: e.GOOGLE_ADS_CONTACT || '', // Etiqueta de la conversión «Contacto» (opcional)

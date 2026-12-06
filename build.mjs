@@ -12,6 +12,8 @@ import legalText from './src/content/legal.mjs';
 import sitio from './src/content/sitio.mjs';
 import seguimiento from './src/seguimiento.mjs';
 import seo from './src/content/seo.mjs';
+import firma from './src/content/firma.mjs';
+import blog from './src/content/blog.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.argv.includes('--preview');
@@ -32,16 +34,21 @@ for (const l of ['ca', 'en']) {
 for (const c of langs) {
   const x = extra[c.lang];
   c.x = sitio[c.lang];
+  c.blog = blog[c.lang] || null; // el blog solo existe en castellano y catalán
+  if (c.blog) c.paths.blog = c.blog.path;
   c.paths.cookies = c.x.path;
   c.hl = x.hl;
   const av = c.features.find((f) => f.id === 'avisos');
   Object.assign(av, { short: x.avisos.short, title: x.avisos.title, lead: x.avisos.lead });
   av.blocks.unshift(x.avisos.block);
-  c.features = [x.app, av, ...c.features.filter((f) => f.id !== 'avisos')];
-  c.pricing.inc.unshift(...x.pricingInc);
+  const fx = firma[c.lang];
+  c.hl.title = fx.hlTitle; c.hl.firma = fx.hl; c.fm = fx.mock;
+  seo[c.lang]['f:firma'] = fx.seo;
+  c.features = [x.app, av, fx.feature, ...c.features.filter((f) => f.id !== 'avisos')];
+  c.pricing.inc.unshift(...x.pricingInc, fx.pricingInc);
   c.home.faq[2] = x.faqApp;
-  c.home.faq.splice(3, 0, x.faqLang);
-  for (const s of c.sectors) s.features = [...new Set(['app', 'avisos', ...s.features])].slice(0, 6);
+  c.home.faq.splice(3, 0, x.faqLang, fx.faq);
+  for (const s of c.sectors) s.features = [...new Set(['app', 'avisos', 'firma', ...s.features])].slice(0, 6);
 }
 const DOMAIN = { es: 'onereserve.es', en: 'onereserve.es', ca: CAT_LIVE ? 'onereserve.cat' : 'onereserve.es' };
 if (!CAT_LIVE) { const ca = langs.find((l) => l.lang === 'ca'); if (ca) { ca.site = 'https://onereserve.es'; ca.base = '/ca'; } }
@@ -53,10 +60,12 @@ const pagePath = (c, id) => {
   if (id === 'home') return '';
   if (id.startsWith('f:')) return p.features + '/' + c.features.find((f) => f.id === id.slice(2)).slug;
   if (id.startsWith('s:')) return p.sectors + '/' + c.sectors.find((s) => s.id === id.slice(2)).slug;
+  if (id === 'blog' || id.startsWith('b:')) { if (!c.blog) return ''; return id === 'blog' ? p.blog : p.blog + '/' + c.blog.posts.find((x) => x.key === id.slice(2)).slug; }
   return p[id];
 };
 const url = (c, id) => c.base + '/' + (pagePath(c, id) ? pagePath(c, id) + '/' : '');
 const abs = (c, id) => c.site + url(c, id);
+const has = (c, id) => !(id === 'blog' || id.startsWith('b:')) || !!c.blog;
 
 // ---------- iconos ----------
 const svg = (d, s = 22) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -72,6 +81,7 @@ const ICON = {
   facturas: svg('<path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/>'),
   stock: svg('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
   equipo: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  firma: svg('<path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M9 17c1.5-3 2.5-3 3 0 .4-2 1.2-2 2 0h2"/>'),
 };
 const chev = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 const tick = '<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#D9FAF6"/><path d="M11 18l5 5 9-10" stroke="#0A7F75" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -97,6 +107,7 @@ const header = (c, id) => `
       </div>
     </div>
     <a href="${url(c, 'pricing')}">${c.ui.pricing}</a>
+    ${c.blog ? `<a href="${url(c, 'blog')}">${c.blog.name}</a>` : ''}
     <a href="${url(c, 'about')}">${c.ui.about}</a>
     <a href="${url(c, 'contact')}">${c.ui.contact}</a>
   </nav>
@@ -120,7 +131,7 @@ const footer = (c) => `
     <div><a class="logo" href="${url(c, 'home')}">one<span>reserve</span></a><p style="margin-top:14px;color:var(--mut);max-width:300px">${c.ui.footTag}</p><p style="margin-top:14px"><a href="mailto:${MAIL}">${MAIL}</a></p></div>
     <div><h4>${c.ui.footProduct}</h4>${c.features.map((f) => `<a href="${url(c, 'f:' + f.id)}">${f.name}</a>`).join('')}</div>
     <div><h4>${c.ui.footBusiness}</h4>${c.sectors.map((s) => `<a href="${url(c, 's:' + s.id)}">${s.name}</a>`).join('')}</div>
-    <div><h4>${c.ui.footCompany}</h4><a href="${url(c, 'pricing')}">${c.ui.pricing}</a><a href="${url(c, 'about')}">${c.ui.about}</a><a href="${url(c, 'contact')}">${c.ui.contact}</a><a href="${url(c, 'demo')}">${c.ui.demo}</a><a href="${APP_URL}">${c.ui.login}</a></div>
+    <div><h4>${c.ui.footCompany}</h4><a href="${url(c, 'pricing')}">${c.ui.pricing}</a><a href="${url(c, 'about')}">${c.ui.about}</a>${c.blog ? `<a href="${url(c, 'blog')}">${c.blog.name}</a>` : ''}<a href="${url(c, 'contact')}">${c.ui.contact}</a><a href="${url(c, 'demo')}">${c.ui.demo}</a><a href="${APP_URL}">${c.ui.login}</a></div>
   </div>
   <div class="fbot"><span>© ${new Date().getFullYear()} OneReserve · ${c.ui.rights}</span>
     <span><a href="${url(c, 'legal')}">${c.ui.legal}</a> · <a href="${url(c, 'privacy')}">${c.ui.privacy}</a> · <a href="${url(c, 'cookies')}">${c.x.policy.title}</a> · <button type="button" class="linkbtn" data-cookies>${c.x.banner.footer}</button></span>
@@ -132,11 +143,13 @@ const footer = (c) => `
 const strip = (s) => String(s).replace(/<[^>]+>/g, '');
 const ld = (c, id, title, desc) => {
   if (id === '404') return '';
+  const post = id.startsWith('b:') && c.blog.posts.find((x) => x.key === id.slice(2));
   const org = { '@type': 'Organization', '@id': 'https://onereserve.es/#org', name: 'OneReserve', url: 'https://onereserve.es/', logo: 'https://onereserve.es/assets/favicon.png', email: MAIL };
   const g = [];
   if (id === 'home') g.push(org, { '@type': 'WebSite', name: 'OneReserve', url: abs(c, 'home'), inLanguage: c.lang, publisher: { '@id': org['@id'] } },
     { '@type': 'SoftwareApplication', name: 'OneReserve', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, iOS, Android', url: abs(c, 'home'), description: c.meta.desc, inLanguage: c.lang, publisher: { '@id': org['@id'] } });
-  else g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', 'OneReserve'], ...(id.startsWith('f:') ? [['features', c.ui.features]] : []), [id, title.replace(' | OneReserve', '')]].map(([k, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(c, k) })) });
+  else g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', 'OneReserve'], ...(id.startsWith('f:') ? [['features', c.ui.features]] : []), ...(post ? [['blog', c.blog.name]] : []), [id, title.replace(' | OneReserve', '')]].map(([k, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(c, k) })) });
+  if (post) g.push({ '@type': 'Article', headline: post.title, description: post.desc, datePublished: post.date, dateModified: post.updated, inLanguage: c.lang, mainEntityOfPage: abs(c, id), image: `${c.site}/assets/og-${c.lang}.png`, author: org, publisher: org });
   if (id === 'home' || id === 'pricing') g.push({ '@type': 'FAQPage', mainEntity: c.home.faq.map((f) => ({ '@type': 'Question', name: strip(f.q), acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) });
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g })}</script>`;
 };
@@ -156,7 +169,7 @@ const layout = (c, id, { title, desc, body, noindex }) => `<!doctype html>
 <title>${title}</title>
 <meta name="description" content="${desc}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(c, id)}">
-${langs.map((l) => `<link rel="alternate" hreflang="${l.lang}" href="${abs(l, id)}">`).join('\n')}
+${langs.filter((l) => has(l, id)).map((l) => `<link rel="alternate" hreflang="${l.lang}" href="${abs(l, id)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${abs(es, id)}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="OneReserve">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">${noindex ? '' : `<meta property="og:url" content="${abs(c, id)}">`}<meta property="og:locale" content="${{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB' }[c.lang]}">
@@ -202,9 +215,12 @@ const highlights = (c, eyebrow) => `
   <div class="grid g2">
     <a class="card hl c-lilac rv" href="${url(c, 'f:app')}"><div><h3>${c.hl.app.h}</h3><p>${c.hl.app.p}</p><ul class="checks">${c.hl.app.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${phoneMock(c)}</div></a>
     <a class="card hl c-mint rv" href="${url(c, 'f:avisos')}"><div><h3>${c.hl.lang.h}</h3><p>${c.hl.lang.p}</p><ul class="checks">${c.hl.lang.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${langsMock()}</div></a>
+    <a class="card hl wide c-peach rv" href="${url(c, 'f:firma')}"><div><h3>${c.hl.firma.h}</h3><p>${c.hl.firma.p}</p><ul class="checks">${c.hl.firma.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${signMock(c)}</div></a>
   </div>
 </div></section>`;
+const signMock = (c) => `<div class="sdoc"><strong>${c.fm.doc}</strong><small>${c.fm.sub}</small><i></i><i style="width:86%"></i><i style="width:64%"></i><div class="sck">${tick.replace('width="36" height="36"', 'width="22" height="22"')}<span>${c.fm.line}</span></div><div class="sbox"><small>${c.fm.sign}</small><svg aria-hidden="true" viewBox="0 0 240 70" fill="none"><path d="M12 48c14-30 26-36 30-18 3 14-10 26-14 16-3-9 22-30 34-22 8 6-6 26 4 24 12-2 16-22 28-20 9 2 2 18 12 16 14-3 20-24 34-20 10 3 4 16 18 14 16-2 30-10 62-14" stroke="#0B1F1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><div class="sdone">${tick.replace('width="36" height="36"', 'width="28" height="28"')}<span><strong>${c.fm.done}</strong><small>${c.fm.when}</small></span></div></div>`;
 const featureMock = (c, id) => ({
+  firma: signMock(c),
   app: phoneMock(c),
   agenda: agendaMock(c),
   reserva: `<strong>${c.m.online}</strong><div style="height:14px"></div>${timesMock(c)}<div class="paybtn" style="margin-top:14px">${c.m.payDeposit}</div>`,
@@ -357,6 +373,19 @@ const contactPage = (c) => `
 
 const legalPage = (c, k) => `<section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose"><h1 style="font-size:clamp(34px,4.4vw,52px);margin:0 0 30px">${c[k].title}</h1>${legalText[k][c.lang]}</div></section>`;
 
+const fecha = (c, d) => new Date(d + 'T12:00:00').toLocaleDateString(c.lang === 'ca' ? 'ca-ES' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const links = (c, html) => html.replace(/\{([a-z]+(?::[a-z]+)?)\}/g, (m, id) => url(c, id));
+const postCard = (c, p) => `<a class="card rv c-${p.color}" href="${url(c, 'b:' + p.key)}"><span class="eyebrow" style="margin-bottom:12px">${p.cat}</span><h3 style="font-size:22px;letter-spacing:-.02em">${p.title}</h3><p style="color:#3D4F4D">${p.desc}</p><span class="more">${c.blog.more} <span>→</span></span></a>`;
+const blogIndex = (c) => `${pageHero(c, c.blog.name, c.blog.h1, c.blog.lead, false)}
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="grid g2">${c.blog.posts.map((p) => postCard(c, p)).join('')}</div></div></section>`;
+const postPage = (c, p) => `<article><section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose post">
+  <p class="post-meta in"><a href="${url(c, 'blog')}">← ${c.blog.back}</a></p>
+  <h1 class="in" style="font-size:clamp(32px,4.2vw,50px);margin:0 0 18px"><span class="eyebrow">${p.cat}</span> ${p.title}</h1>
+  <p class="post-meta in d1">${c.blog.updated} <time datetime="${p.updated}">${fecha(c, p.updated)}</time> · ${p.mins} ${c.blog.read}</p>
+  ${links(c, p.body)}
+</div></section></article>
+<section class="sec"><div class="wrap"><div class="sec-head rv"><h2 style="font-size:clamp(26px,3.2vw,38px)">${c.blog.other}</h2></div><div class="grid g2">${c.blog.posts.filter((x) => x.key !== p.key).map((x) => postCard(c, x)).join('')}</div></div></section>`;
+
 const cookiesPage = (c) => `<section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose"><h1 style="font-size:clamp(34px,4.4vw,52px);margin:0 0 30px">${c.x.policy.title}</h1>${c.x.policy.html.replace('{privacy}', url(c, 'privacy'))}</div></section>`;
 
 const notFound = (c) => { const n = c.x.nf; return `
@@ -393,13 +422,14 @@ for (const c of langs) {
     ['legal', t(c, c.legal.title), c.legal.title, legalPage(c, 'legal')],
     ['privacy', t(c, c.privacy.title), c.privacy.title, legalPage(c, 'privacy')],
     ['cookies', t(c, c.x.policy.title), c.x.policy.title, cookiesPage(c)],
+    ...(c.blog ? [['blog', t(c, c.blog.seoTitle), c.blog.lead, blogIndex(c)], ...c.blog.posts.map((p) => ['b:' + p.key, t(c, p.seoTitle), p.desc, postPage(c, p)])] : []),
   ];
   for (const [id, title0, desc0, body] of pages) {
     const s = seo[c.lang]?.[id];
     const title = s ? s[0] + ' | OneReserve' : title0, desc = s ? s[1] : desc0;
     if (s && (title.length > 62 || desc.length > 158)) console.warn('SEO largo:', c.lang, id, title.length, desc.length);
     write(c, id, layout(c, id, { title, desc: desc.replace(/"/g, '&quot;'), body }));
-    (sitemaps[DOMAIN[c.lang]] ||= []).push({ loc: abs(c, id), alt: langs.map((l) => [l.lang, abs(l, id)]) });
+    (sitemaps[DOMAIN[c.lang]] ||= []).push({ loc: abs(c, id), alt: langs.filter((l) => has(l, id)).map((l) => [l.lang, abs(l, id)]) });
     count++;
   }
   // Página 404 de cada idioma: la sirve el servidor con el código 404 y no entra en el mapa del sitio
