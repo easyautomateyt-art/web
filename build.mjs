@@ -201,11 +201,10 @@ const home = (c) => `
   <div class="wrap">
     <h1 class="in">${c.home.h1a} <span class="under">${c.home.h1b}<svg aria-hidden="true" viewBox="0 0 300 20" fill="none" preserveAspectRatio="none"><path d="M4 14 C80 2, 200 2, 296 12" stroke="#15E3CF" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
     <p class="lead in d1">${c.home.lead}</p>
-    <div class="cta-row in d2"><a class="btn btn-dark" href="${url(c, 'demo')}">${c.ui.demoFree}</a><a class="btn btn-line" href="#producto">${c.ui.seeAction}</a></div>
+    <div class="cta-row in d2"><a class="btn btn-dark" href="${url(c, 'demo')}">${c.ui.demoFree}</a><a class="btn btn-text" href="#producto">${c.ui.seeAction} <span aria-hidden="true">↓</span></a></div>
   </div>
-  <div class="wrap in d3" id="producto" style="max-width:1188px;margin-top:64px;scroll-margin-top:100px" data-tabs>
-    <div class="pills" role="tablist">${c.m.tabs.map((t, i) => `<button class="pill ${i === 0 ? 'on' : ''}" role="tab" aria-selected="${i === 0}">${t}</button>`).join('')}</div>
-    <div class="screen"><div class="prog"><i></i></div>
+  <div class="wrap in d3" id="producto" style="max-width:1188px;margin-top:72px;scroll-margin-top:100px" data-tabs>
+    <div class="screen"><div class="pills" role="tablist">${c.m.tabs.map((t, i) => `<button class="pill ${i === 0 ? 'on' : ''}" role="tab" aria-selected="${i === 0}">${t}</button>`).join('')}</div>
       <div class="panel on">${agendaMock(c)}</div>
       <div class="panel"><div class="two"><div><h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px">${c.m.webH}</h3><p style="color:var(--mut)">${c.m.webP}</p></div>${timesMock(c)}</div></div>
       <div class="panel">${cajaMock(c)}</div>

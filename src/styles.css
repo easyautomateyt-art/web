@@ -25,6 +25,7 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{box-shadow:0 14px 34px #0B1F1D40}
 .btn-acc{background:var(--acc);color:#04211E;font-weight:600}.btn-acc:hover{box-shadow:0 14px 34px #15E3CF66}
 .btn-line{background:#fff;border-color:#C9D6D4}.btn-line:hover{border-color:var(--ink)}
+.btn-text{padding:14px 12px;color:var(--ink)}.btn-text span{transition:transform .2s}.btn-text:hover{transform:none}.btn-text:hover span{transform:translateY(3px)}
 .btn-sm{min-height:44px;padding:10px 20px;font-size:14.5px}
 .more{display:inline-flex;gap:6px;font-weight:600;color:var(--teal);transition:gap .2s}.more:hover{gap:12px}
 
@@ -77,9 +78,12 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .paybtn{background:var(--violet);color:#fff;text-align:center;padding:11px;border-radius:10px;font-size:13.5px;font-weight:500}
 
 /* producto con pestañas */
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
-.pill{font:500 15px Sora,sans-serif;border-radius:99px;padding:13px 22px;cursor:pointer;min-height:46px;background:#ffffffcc;color:var(--ink);border:1px solid #C9D6D4;transition:all .25s}
-.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills{display:flex;gap:2px;margin:-10px 0 24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{position:relative;font:500 14.5px Sora,sans-serif;padding:14px 16px;min-height:46px;cursor:pointer;background:none;border:0;color:var(--mut);white-space:nowrap;transition:color .25s}
+.pill:hover{color:var(--ink)}.pill.on{color:var(--ink)}
+.pill.on::after{content:'';position:absolute;left:16px;right:16px;bottom:-1px;height:2px;border-radius:2px;background:var(--teal,#0A7F75);transform-origin:left;animation:bar 5s linear both}
+.manual .pill.on::after{animation:none}
+@media (prefers-reduced-motion:reduce){.pill.on::after{animation:none}}
 .screen{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 50px 120px #0B1F1D24;padding:26px;min-height:390px;text-align:left}
 .prog{height:3px;background:#EEF3F2;border-radius:3px;margin-bottom:22px;overflow:hidden}.prog i{display:block;height:3px;background:var(--acc);transform-origin:left;animation:bar 5s linear infinite}
 .panel{display:none}.panel.on{display:block;animation:swap .5s ease both}

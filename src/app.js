@@ -43,7 +43,7 @@
     };
     const auto = () => { timer = setInterval(() => show((i + 1) % pills.length), 5000); };
     pills.forEach((p, k) => p.addEventListener('click', () => {
-      clearInterval(timer); if (prog) prog.style.display = 'none'; show(k);
+      clearInterval(timer); box.classList.add('manual'); if (prog) prog.style.display = 'none'; show(k);
     }));
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) auto(); else if (prog) prog.style.display = 'none';
   });
