@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 import es from './src/content/es.mjs';
 import extra, { saludos } from './src/content/destacados.mjs';
 import legalText from './src/content/legal.mjs';
+import sitio from './src/content/sitio.mjs';
+import seguimiento from './src/seguimiento.mjs';
+import seo from './src/content/seo.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.argv.includes('--preview');
@@ -28,6 +31,8 @@ for (const l of ['ca', 'en']) {
 // Los dos destacados (app propia y avisos multiidioma) pasan a ser las dos primeras funciones.
 for (const c of langs) {
   const x = extra[c.lang];
+  c.x = sitio[c.lang];
+  c.paths.cookies = c.x.path;
   c.hl = x.hl;
   const av = c.features.find((f) => f.id === 'avisos');
   Object.assign(av, { short: x.avisos.short, title: x.avisos.title, lead: x.avisos.lead });
@@ -118,33 +123,55 @@ const footer = (c) => `
     <div><h4>${c.ui.footCompany}</h4><a href="${url(c, 'pricing')}">${c.ui.pricing}</a><a href="${url(c, 'about')}">${c.ui.about}</a><a href="${url(c, 'contact')}">${c.ui.contact}</a><a href="${url(c, 'demo')}">${c.ui.demo}</a><a href="${APP_URL}">${c.ui.login}</a></div>
   </div>
   <div class="fbot"><span>© ${new Date().getFullYear()} OneReserve · ${c.ui.rights}</span>
-    <span><a href="${url(c, 'legal')}">${c.ui.legal}</a> · <a href="${url(c, 'privacy')}">${c.ui.privacy}</a></span>
+    <span><a href="${url(c, 'legal')}">${c.ui.legal}</a> · <a href="${url(c, 'privacy')}">${c.ui.privacy}</a> · <a href="${url(c, 'cookies')}">${c.x.policy.title}</a> · <button type="button" class="linkbtn" data-cookies>${c.x.banner.footer}</button></span>
     <span>${langs.map((l) => `<a hreflang="${l.lang}" href="${DOMAIN[l.lang] === DOMAIN[c.lang] ? url(l, 'home') : origin(l) + url(l, 'home')}">${DOMAIN[l.lang]}${l.base} (${l.langName})</a>`).join(' · ')}</span>
   </div>
 </div></footer>`;
 
-const layout = (c, id, { title, desc, body }) => `<!doctype html>
+// Datos estructurados: organización y programa en la portada, preguntas frecuentes donde las hay y migas en el resto
+const strip = (s) => String(s).replace(/<[^>]+>/g, '');
+const ld = (c, id, title, desc) => {
+  if (id === '404') return '';
+  const org = { '@type': 'Organization', '@id': 'https://onereserve.es/#org', name: 'OneReserve', url: 'https://onereserve.es/', logo: 'https://onereserve.es/assets/favicon.png', email: MAIL };
+  const g = [];
+  if (id === 'home') g.push(org, { '@type': 'WebSite', name: 'OneReserve', url: abs(c, 'home'), inLanguage: c.lang, publisher: { '@id': org['@id'] } },
+    { '@type': 'SoftwareApplication', name: 'OneReserve', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, iOS, Android', url: abs(c, 'home'), description: c.meta.desc, inLanguage: c.lang, publisher: { '@id': org['@id'] } });
+  else g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', 'OneReserve'], ...(id.startsWith('f:') ? [['features', c.ui.features]] : []), [id, title.replace(' | OneReserve', '')]].map(([k, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(c, k) })) });
+  if (id === 'home' || id === 'pricing') g.push({ '@type': 'FAQPage', mainEntity: c.home.faq.map((f) => ({ '@type': 'Question', name: strip(f.q), acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) });
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g })}</script>`;
+};
+
+const cookieBanner = (c) => { const k = c.x.banner; return `
+<div class="ck" role="dialog" aria-label="${k.title}" hidden>
+  <strong>${k.title}</strong><p>${k.text} <a href="${url(c, 'cookies')}">${k.more}</a></p>
+  <div class="ck-cats" hidden>${k.cats.map(([id, n, p]) => `<label><span><b>${n}</b><small>${p}</small></span>${id === 'n' ? `<em>${k.always}</em>` : `<input type="checkbox" name="ck-${id}">`}</label>`).join('')}</div>
+  <div class="ck-btns"><button type="button" class="linkbtn" data-ck="settings">${k.settings}</button><button type="button" class="btn btn-dark btn-sm" data-ck="save" hidden>${k.save}</button><button type="button" class="btn btn-dark btn-sm" data-ck="reject">${k.reject}</button><button type="button" class="btn btn-dark btn-sm" data-ck="accept">${k.accept}</button></div>
+</div>`; };
+
+const layout = (c, id, { title, desc, body, noindex }) => `<!doctype html>
 <html lang="${c.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<link rel="canonical" href="${abs(c, id)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(c, id)}">
 ${langs.map((l) => `<link rel="alternate" hreflang="${l.lang}" href="${abs(l, id)}">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${abs(es, id)}">
+<link rel="alternate" hreflang="x-default" href="${abs(es, id)}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="OneReserve">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${abs(c, id)}"><meta property="og:locale" content="${{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB' }[c.lang]}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">${noindex ? '' : `<meta property="og:url" content="${abs(c, id)}">`}<meta property="og:locale" content="${{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB' }[c.lang]}">
+<meta property="og:image" content="${c.site}/assets/og-${c.lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
-${id === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'OneReserve', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: abs(c, 'home'), description: c.meta.desc })}</script>` : ''}
+${ld(c, id, title, desc)}
 </head>
 <body>
 ${header(c, id)}
 <main>${body}</main>
-${footer(c)}
+${footer(c)}${cookieBanner(c)}
+<script>window.OR_TRACK=${JSON.stringify({ ids: seguimiento, page: id.replace(/^[fs]:/, (m) => ({ 'f:': 'funcion-', 's:': 'sector-' }[m])), demo: url(c, 'demo'), app: APP_URL })}</script>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>`;
@@ -242,9 +269,11 @@ ${highlights(c)}
 </div></section>
 ${band(c)}`;
 
-const pageHero = (c, eyebrow, title, lead, cta = true) => `
+// La palabra clave de la página va dentro del titular (h1), encima del lema
+const kw = (c, id, fallback) => (seo[c.lang]?.[id]?.[2]) || fallback;
+const pageHero = (c, eyebrow, title, lead, cta = true, inH1 = false) => `
 <section class="hero" style="padding-top:64px">${blobs}<div class="wrap">
-  <span class="eyebrow in">${eyebrow}</span><h1 class="in" style="font-size:clamp(36px,5vw,64px);max-width:900px">${title}</h1>
+  ${inH1 ? '' : `<span class="eyebrow in">${eyebrow}</span>`}<h1 class="in" style="font-size:clamp(36px,5vw,64px);max-width:900px">${inH1 ? `<span class="eyebrow">${eyebrow}</span> ` : ''}${title}</h1>
   <p class="lead in d1">${lead}</p>
   ${cta ? `<div class="cta-row in d2"><a class="btn btn-dark" href="${url(c, 'demo')}">${c.ui.demoFree}</a></div>` : ''}
 </div></section>`;
@@ -256,7 +285,7 @@ ${band(c)}`;
 
 const featurePage = (c, f) => `
 <section class="hero" style="padding-top:64px;text-align:left">${blobs}<div class="wrap split">
-  <div><span class="eyebrow in">${f.name}</span><h1 class="in" style="font-size:clamp(36px,4.6vw,60px);margin:0">${f.title}</h1><p class="lead in d1" style="margin:24px 0 0">${f.lead}</p>
+  <div><h1 class="in" style="font-size:clamp(36px,4.6vw,60px);margin:0"><span class="eyebrow">${kw(c, 'f:' + f.id, f.name)}</span> ${f.title}</h1><p class="lead in d1" style="margin:24px 0 0">${f.lead}</p>
     <div class="cta-row in d2" style="justify-content:flex-start"><a class="btn btn-dark" href="${url(c, 'demo')}">${c.ui.demoFree}</a><a class="btn btn-line" href="${url(c, 'features')}">${c.ui.allFeatures}</a></div></div>
   <div class="mock in d3">${featureMock(c, f.id)}</div>
 </div></section>
@@ -272,7 +301,7 @@ const featurePage = (c, f) => `
 </div></section>
 ${band(c)}`;
 
-const sectorPage = (c, s) => `${pageHero(c, c.ui.madeFor + ' ' + s.name.toLowerCase(), s.title, s.lead)}
+const sectorPage = (c, s) => `${pageHero(c, kw(c, 's:' + s.id, c.ui.madeFor + ' ' + s.name.toLowerCase()), s.title, s.lead, true, true)}
 <section class="sec" style="padding-top:90px"><div class="wrap"><div class="grid g3">${s.points.map((p, i) => `<div class="card rv ${['c-mint', 'c-lilac', 'c-peach', 'c-sun', 'c-mint', 'c-lilac'][i]}"><h3>${p.h}</h3><p style="color:#3D4F4D">${p.p}</p></div>`).join('')}</div></div></section>
 <section class="sec"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">${c.ui.includes}</span><h2>${c.home.featT}</h2></div>
@@ -328,6 +357,18 @@ const contactPage = (c) => `
 
 const legalPage = (c, k) => `<section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose"><h1 style="font-size:clamp(34px,4.4vw,52px);margin:0 0 30px">${c[k].title}</h1>${legalText[k][c.lang]}</div></section>`;
 
+const cookiesPage = (c) => `<section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose"><h1 style="font-size:clamp(34px,4.4vw,52px);margin:0 0 30px">${c.x.policy.title}</h1>${c.x.policy.html.replace('{privacy}', url(c, 'privacy'))}</div></section>`;
+
+const notFound = (c) => { const n = c.x.nf; return `
+<section class="hero" style="padding:64px 0 40px">${blobs}<div class="wrap">
+  <span class="eyebrow in">${n.code}</span>
+  <h1 class="in" style="font-size:clamp(38px,5.4vw,68px)">${n.h1}</h1>
+  <p class="lead in d1">${n.lead}</p>
+  <div class="cta-row in d2"><a class="btn btn-dark" href="${url(c, 'home')}">${n.home}</a><a class="btn btn-text" href="${url(c, 'demo')}">${c.ui.demo} <span aria-hidden="true">→</span></a></div>
+  <p class="in d3" style="margin-top:56px;font-weight:600">${n.links}</p>
+  <div class="tags in d3" style="justify-content:center;margin-top:16px">${[['features', c.ui.features], ...c.sectors.slice(0, 4).map((s) => ['s:' + s.id, s.name]), ['pricing', c.ui.pricing], ['contact', c.ui.contact]].map(([k, t]) => `<a href="${url(c, k)}">${t} →</a>`).join('')}</div>
+</div></section>`; };
+
 // ---------- generación ----------
 const out = path.join(ROOT, 'dist');
 fs.rmSync(out, { recursive: true, force: true });
@@ -351,19 +392,27 @@ for (const c of langs) {
     ['demo', t(c, c.demo.title), c.demo.lead, demoPage(c)],
     ['legal', t(c, c.legal.title), c.legal.title, legalPage(c, 'legal')],
     ['privacy', t(c, c.privacy.title), c.privacy.title, legalPage(c, 'privacy')],
+    ['cookies', t(c, c.x.policy.title), c.x.policy.title, cookiesPage(c)],
   ];
-  for (const [id, title, desc, body] of pages) {
+  for (const [id, title0, desc0, body] of pages) {
+    const s = seo[c.lang]?.[id];
+    const title = s ? s[0] + ' | OneReserve' : title0, desc = s ? s[1] : desc0;
+    if (s && (title.length > 62 || desc.length > 158)) console.warn('SEO largo:', c.lang, id, title.length, desc.length);
     write(c, id, layout(c, id, { title, desc: desc.replace(/"/g, '&quot;'), body }));
-    (sitemaps[DOMAIN[c.lang]] ||= []).push(abs(c, id));
+    (sitemaps[DOMAIN[c.lang]] ||= []).push({ loc: abs(c, id), alt: langs.map((l) => [l.lang, abs(l, id)]) });
     count++;
   }
+  // Página 404 de cada idioma: la sirve el servidor con el código 404 y no entra en el mapa del sitio
+  const nfDir = path.join(out, DOMAIN[c.lang], c.base);
+  fs.mkdirSync(nfDir, { recursive: true });
+  fs.writeFileSync(path.join(nfDir, '404.html'), layout(c, '404', { title: t(c, c.x.nf.title), desc: c.x.nf.lead, body: notFound(c), noindex: true }));
 }
 for (const [domain, urls] of Object.entries(sitemaps)) {
   const dir = path.join(out, domain);
   fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
   for (const f of ['styles.css', 'app.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(dir, 'assets', f));
   for (const f of fs.readdirSync(path.join(ROOT, 'src/assets'))) fs.copyFileSync(path.join(ROOT, 'src/assets', f), path.join(dir, 'assets', f));
-  fs.writeFileSync(path.join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u) => `<url><loc>${u.loc}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${u.alt.map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(dir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: https://${domain}/sitemap.xml\n`);
 }
 console.log(`${count} páginas en ${Object.keys(sitemaps).join(' y ')}${PREVIEW ? ' (vista previa)' : ''}`);

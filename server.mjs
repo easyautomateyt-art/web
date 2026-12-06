@@ -46,7 +46,7 @@ const getTransporter = async () => {
 
 app.post('/api/contact', contactLimiter, async (req, res) => {
   try {
-    const { name, email, message, accept, form, phone, business, type, team, lang, page } = req.body || {};
+    const { name, email, message, accept, form, phone, business, type, team, lang, page, source } = req.body || {};
     if (!accept) return res.status(400).json({ ok: false, error: 'privacy_required' });
     if (!email || !message) return res.status(400).json({ ok: false, error: 'missing_fields' });
     if (!isValidEmail(email)) return res.status(400).json({ ok: false, error: 'invalid_email' });
@@ -55,7 +55,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     const short = (v) => (typeof v === 'string' ? v.slice(0, 300) : '');
     const isDemo = form === 'demo';
     // Los datos de la demo llegan como campos sueltos y también dentro del mensaje: en el correo van en una tabla.
-    const rows = [['Nombre', short(name) || '-'], ['Email', email], ['Teléfono', short(phone)], ['Negocio', short(business)], ['Tipo de negocio', short(type)], ['Equipo', short(team)], ['Idioma', short(lang).toUpperCase()], ['Página', short(page)]].filter(([, v]) => v);
+    const rows = [['Nombre', short(name) || '-'], ['Email', email], ['Teléfono', short(phone)], ['Negocio', short(business)], ['Tipo de negocio', short(type)], ['Equipo', short(team)], ['Idioma', short(lang).toUpperCase()], ['Página', short(page)], ['Origen', short(source)]].filter(([, v]) => v);
     if (process.env.CONTACT_DRY_RUN === 'true') { // pruebas en local: no envía nada
       console.log('[contacto de prueba]', JSON.stringify({ isDemo, rows, message }));
       return res.json({ ok: true });
@@ -118,12 +118,14 @@ const esStatic = express.static(ES, staticOpts);
 const catStatic = CAT_LIVE ? express.static(CAT, staticOpts) : null;
 app.use((req, res, next) => (isCat(req) ? catStatic : esStatic)(req, res, next));
 
-// Lo que no existe vuelve a la portada de su idioma
+// Lo que no existe: página 404 del idioma de la dirección, con su código 404 (los buscadores no la indexan)
 app.use((req, res) => {
-  if (req.method !== 'GET') return res.status(404).json({ ok: false, error: 'not_found' });
-  if (isCat(req)) return res.redirect(302, '/');
-  const m = req.path.match(/^\/(en|ca)(\/|$)/);
-  res.redirect(302, m && !(m[1] === 'ca' && CAT_LIVE) ? `/${m[1]}/` : '/');
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(404).json({ ok: false, error: 'not_found' });
+  const m = !isCat(req) && req.path.match(/^\/(en|ca)(\/|$)/);
+  const file = path.join(isCat(req) ? CAT : ES, m ? m[1] : '', '404.html');
+  res.status(404).set('Cache-Control', 'no-cache');
+  if (fs.existsSync(file)) return res.sendFile(file);
+  res.type('text/plain').send('404');
 });
 
 const host = process.env.HOST || '0.0.0.0';
