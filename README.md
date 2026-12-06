@@ -1,39 +1,17 @@
-# OneReserve — Página web informativa
+# Web pública de OneReserve
 
-Repositorio para la página informativa de OneReserve.
+Web de marketing de OneReserve: castellano e inglés en `onereserve.es` (`/` y `/en/`) y catalán en `onereserve.cat`
+(mientras ese dominio no apunte al servidor, el catalán se sirve en `onereserve.es/ca/`).
 
-Descripción
-- Sitio web informativo multilingüe (es / ca) con páginas: Inicio, Servicios, Sobre, Contacto, Aviso Legal y Política de Privacidad.
+- `src/content/{es,ca,en}.mjs`: los textos de cada lengua, con la misma estructura. `destacados.mjs`: la app propia y los avisos multiidioma. `legal.mjs`: aviso legal y privacidad.
+- `build.mjs`: genera las páginas estáticas en `dist/`. Con `--cat` el catalán pasa a la raíz de `onereserve.cat`.
+- `server.mjs`: sirve `dist/`, redirige las direcciones de la web anterior y recibe los formularios en `/api/contact` (correo por SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `FROM_EMAIL`, `TO_EMAIL`).
 
-Ejecución local
-
-Requisitos: Node.js 18+ y npm
-
-Instalar dependencias:
-
-```powershell
+```
 npm install
+npm run build      # genera dist/
+npm start          # servidor de producción (PORT, por defecto 80)
+node build.mjs --preview && node dev.mjs   # en local: http://localhost:4321, formularios en modo prueba
 ```
 
-Iniciar servidor de desarrollo:
-
-```powershell
-npm run dev
-```
-
-Construir para producción:
-
-```powershell
-npm run build
-```
-
-Notas
-- El proyecto usa Vite, React + TypeScript y Tailwind CSS.
-- Rutas localizadas disponibles en `/es/*` y `/ca/*`.
-- El repositorio es privado y está pensado como sitio informativo.
-
-Contacto
-- admin@onereserve.es
-
----
-Generated and committed by automation for deployment and development.
+La web anterior (Vite + React) queda en la etiqueta `web-anterior-2026-12-06`.

@@ -1,228 +1,134 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
-import fs from 'fs';
-// Load local .env in development (no effect if env vars provided by host)
+// Servidor de la web pública de OneReserve (onereserve.es y onereserve.cat).
+// Sirve las páginas generadas por build.mjs y recibe los formularios en /api/contact,
+// que envía el correo por SMTP con las mismas variables de entorno que la web anterior
+// (SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, FROM_EMAIL, TO_EMAIL).
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import 'dotenv/config';
+import express from 'express';
 import rateLimit from 'express-rate-limit';
 import compression from 'compression';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
+const ES = path.join(ROOT, 'onereserve.es');
+const CAT = path.join(ROOT, 'onereserve.cat');
+const CAT_LIVE = fs.existsSync(path.join(CAT, 'index.html'));
 const port = process.env.PORT || 80;
+const DEV_CAT_PORT = process.env.CAT_PORT; // solo en local: segundo puerto que hace de onereserve.cat
 
-async function startServer() {
-  let express;
+const app = express();
+app.set('trust proxy', 1);
+app.use(compression());
+app.get('/healthz', (req, res) => res.status(200).send('OK'));
+app.use(express.json({ limit: '256kb' }));
+
+// ---------- formularios ----------
+const contactLimiter = rateLimit({
+  windowMs: process.env.CONTACT_RATE_WINDOW_MS ? Number(process.env.CONTACT_RATE_WINDOW_MS) : 60 * 60 * 1000,
+  max: process.env.CONTACT_RATE_MAX ? Number(process.env.CONTACT_RATE_MAX) : 5,
+  standardHeaders: true, legacyHeaders: false, message: { ok: false, error: 'rate_limited' },
+});
+const isValidEmail = (e) => typeof e === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+let transporter = null;
+const getTransporter = async () => {
+  if (transporter) return transporter;
+  const nodemailer = (await import('nodemailer')).default;
+  transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : undefined,
+    secure: process.env.SMTP_SECURE === 'true',
+    auth: process.env.SMTP_USER && process.env.SMTP_PASS ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+  });
+  return transporter;
+};
+
+app.post('/api/contact', contactLimiter, async (req, res) => {
   try {
-    const mod = await import('express');
-    // express may be default or named export depending on packaging
-    express = mod.default || mod;
-  } catch (e) {
-    console.error('Failed to import express:', e && e.message ? e.message : e);
-    try {
-      const cwd = process.cwd();
-      console.error('cwd:', cwd);
-      const nmPath = path.join(cwd, 'node_modules');
-      console.error('node_modules exists:', fs.existsSync(nmPath));
-      if (fs.existsSync(nmPath)) {
-        const list = fs.readdirSync(nmPath).slice(0, 100);
-        console.error('node_modules entries (first 100):', list.join(', '));
-      }
-      const pkgPath = path.join(cwd, 'package.json');
-      if (fs.existsSync(pkgPath)) {
-        console.error('package.json content:\n', fs.readFileSync(pkgPath, 'utf8'));
-      }
-    } catch (err2) {
-      console.error('Error during diagnostics:', err2);
-    }
-    // exit so Procfile logs show the failure clearly
-    process.exit(1);
-  }
-
-  const app = express();
-
-  // Trust the first proxy (Easypanel/Docker load balancer) to fix rate limiter IP detection
-  app.set('trust proxy', 1);
-
-  app.use(compression());
-
-  // Health check endpoint - defined first to avoid being blocked by other routes
-  app.get('/healthz', (req, res) => {
-    res.status(200).send('OK');
-  });
-
-  // parse JSON bodies for API endpoints
-  app.use(express.json({ limit: '256kb' }));
-  const distPath = path.join(__dirname, 'dist');
-
-  // Rate limiter for contact submissions (configurable via env)
-  const contactLimiter = rateLimit({
-    windowMs: process.env.CONTACT_RATE_WINDOW_MS ? Number(process.env.CONTACT_RATE_WINDOW_MS) : 60 * 60 * 1000, // 1 hour
-    max: process.env.CONTACT_RATE_MAX ? Number(process.env.CONTACT_RATE_MAX) : 5, // limit each IP to 5 requests per windowMs
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: { ok: false, error: 'rate_limited' },
-  });
-
-  // Simple server-side validation helper
-  const isValidEmail = (email) => {
-    if (!email || typeof email !== 'string') return false;
-    // simple RFC-like regexp (not perfect but enough for basic validation)
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  };
-
-  let cachedTransporter = null;
-  let nodemailerMod = null;
-
-  const getMailTransporter = async () => {
-    if (cachedTransporter) return cachedTransporter;
-
-    if (!nodemailerMod) {
-      try {
-        nodemailerMod = await import('nodemailer');
-      } catch (e) {
-        console.error('nodemailer import failed:', e && e.message ? e.message : e);
-        throw new Error('mailer_unavailable');
-      }
-    }
-
-    const nodemailer = nodemailerMod.default || nodemailerMod;
-
-    // Build transporter from environment variables
-    cachedTransporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : undefined,
-      secure: process.env.SMTP_SECURE === 'true',
-      auth: process.env.SMTP_USER && process.env.SMTP_PASS ? {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      } : undefined,
-    });
-
-    return cachedTransporter;
-  };
-
-  // Simple contact API endpoint — sends email using SMTP configured via env
-  app.post('/api/contact', contactLimiter, async (req, res) => {
-    try {
-      const { name, email, message, accept } = req.body || {};
-      console.log('/api/contact received:', { name, email: email ? '[REDACTED]' : undefined, accept });
-
-      // Basic validations
-      if (!accept) {
-        return res.status(400).json({ ok: false, error: 'privacy_required' });
-      }
-      if (!email || !message) {
-        return res.status(400).json({ ok: false, error: 'missing_fields' });
-      }
-      if (!isValidEmail(email)) {
-        return res.status(400).json({ ok: false, error: 'invalid_email' });
-      }
-      if (typeof name === 'string' && name.length > 200) {
-        return res.status(400).json({ ok: false, error: 'name_too_long' });
-      }
-      if (typeof message !== 'string' || message.length < 3 || message.length > 5000) {
-        return res.status(400).json({ ok: false, error: 'invalid_message_length' });
-      }
-
-      // lazy-load nodemailer so startup still fails earlier if dependency missing
-      let transporter;
-      try {
-        transporter = await getMailTransporter();
-      } catch (e) {
-        return res.status(500).json({ ok: false, error: 'mailer_unavailable' });
-      }
-
-      const to = process.env.TO_EMAIL || 'admin@onereserve.es';
-
-      const mailOptions = {
-        from: process.env.FROM_EMAIL || process.env.SMTP_USER || 'no-reply@onereserve.es',
-        to,
-        subject: `Contacto web — ${name || 'Usuario'}`,
-        text: `Nombre: ${name || '-'}\nEmail: ${email}\n\nMensaje:\n${message}`,
-        html: `<p><strong>Nombre:</strong> ${name || '-'}</p><p><strong>Email:</strong> ${email}</p><hr/><p>${message}</p>`,
-      };
-
-      // send mail
-      const info = await transporter.sendMail(mailOptions);
-      console.log('Contact email sent:', info && info.messageId ? info.messageId : info);
-
+    const { name, email, message, accept, form, phone, business, type, team, lang, page } = req.body || {};
+    if (!accept) return res.status(400).json({ ok: false, error: 'privacy_required' });
+    if (!email || !message) return res.status(400).json({ ok: false, error: 'missing_fields' });
+    if (!isValidEmail(email)) return res.status(400).json({ ok: false, error: 'invalid_email' });
+    if (typeof name === 'string' && name.length > 200) return res.status(400).json({ ok: false, error: 'name_too_long' });
+    if (typeof message !== 'string' || message.length < 3 || message.length > 5000) return res.status(400).json({ ok: false, error: 'invalid_message_length' });
+    const short = (v) => (typeof v === 'string' ? v.slice(0, 300) : '');
+    const isDemo = form === 'demo';
+    // Los datos de la demo llegan como campos sueltos y también dentro del mensaje: en el correo van en una tabla.
+    const rows = [['Nombre', short(name) || '-'], ['Email', email], ['Teléfono', short(phone)], ['Negocio', short(business)], ['Tipo de negocio', short(type)], ['Equipo', short(team)], ['Idioma', short(lang).toUpperCase()], ['Página', short(page)]].filter(([, v]) => v);
+    if (process.env.CONTACT_DRY_RUN === 'true') { // pruebas en local: no envía nada
+      console.log('[contacto de prueba]', JSON.stringify({ isDemo, rows, message }));
       return res.json({ ok: true });
-    } catch (err) {
-      console.error('Error in /api/contact:', err);
-      return res.status(500).json({ ok: false, error: 'server_error' });
     }
-  });
+    let t;
+    try { t = await getTransporter(); } catch (e) { console.error('nodemailer:', e?.message); return res.status(500).json({ ok: false, error: 'mailer_unavailable' }); }
+    const info = await t.sendMail({
+      from: process.env.FROM_EMAIL || process.env.SMTP_USER || 'no-reply@onereserve.es',
+      to: process.env.TO_EMAIL || 'admin@onereserve.es',
+      replyTo: email,
+      subject: `${isDemo ? 'Solicitud de demo' : 'Contacto web'} — ${short(business) || short(name) || 'Usuario'}`,
+      text: rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nMensaje:\n${message}`,
+      html: `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="color:#4A5C5A">${esc(k)}</td><td><strong>${esc(v)}</strong></td></tr>`).join('')}</table><hr/><p style="font-family:Arial,sans-serif;font-size:15px;white-space:pre-line">${esc(message)}</p>`,
+    });
+    console.log('Correo de contacto enviado:', info?.messageId || '');
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('Error en /api/contact:', err);
+    return res.status(500).json({ ok: false, error: 'server_error' });
+  }
+});
 
-  // Verify SMTP credentials without sending an email
-  app.post('/api/contact/verify', async (req, res) => {
-    try {
-      let transporter;
-      try {
-        transporter = await getMailTransporter();
-      } catch (e) {
-        return res.status(500).json({ ok: false, error: 'mailer_unavailable' });
-      }
+// ---------- direcciones de la web anterior ----------
+const OLD = {
+  '/es': '/', '/es/servicios': '/funciones/', '/es/servicios/peluquerias': '/para/peluquerias/', '/es/servicios/estetica': '/para/estetica/',
+  '/es/servicios/restaurantes': '/funciones/', '/es/servicios/carnicerias': '/funciones/', '/es/servicios/panaderias': '/funciones/',
+  '/es/sobre': '/nosotros/', '/es/contacto': '/contacto/', '/es/aviso-legal': '/aviso-legal/', '/es/politica-privacidad': '/privacidad/',
+  '/ca/serveis': '/ca/funcions/', '/ca/serveis/perruqueries': '/ca/per-a/perruqueries/', '/ca/serveis/estetica': '/ca/per-a/estetica/',
+  '/ca/serveis/restaurants': '/ca/funcions/', '/ca/serveis/carnisseries': '/ca/funcions/', '/ca/serveis/forns': '/ca/funcions/',
+  '/ca/sobre': '/ca/nosaltres/', '/ca/politica-privacitat': '/ca/privacitat/',
+  '/en/services': '/en/features/', '/en/services/hair-salons': '/en/for/hair-salons/', '/en/services/beauty-centres': '/en/for/aesthetics/',
+  '/en/services/restaurants': '/en/features/', '/en/services/butcher-shops': '/en/features/', '/en/services/bakeries': '/en/features/',
+  '/en/privacy-policy': '/en/privacy/',
+};
+const isCat = (req) => CAT_LIVE && (/(^|\.)onereserve\.cat$/i.test(req.hostname) || (DEV_CAT_PORT && String(req.socket.localPort) === String(DEV_CAT_PORT)));
+const CAT_ORIGIN = DEV_CAT_PORT ? `http://localhost:${DEV_CAT_PORT}` : 'https://onereserve.cat';
 
-      await transporter.verify();
-      return res.json({ ok: true, message: 'SMTP verified' });
-    } catch (err) {
-      console.error('Error verifying SMTP:', err);
-      return res.status(500).json({ ok: false, error: 'verify_failed' });
-    }
-  });
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const p = req.path.replace(/\/+$/, '') || '/';
+  if (isCat(req)) return next();
+  if (/^www\./i.test(req.hostname)) return res.redirect(301, 'https://' + req.hostname.slice(4) + req.originalUrl);
+  // Con onereserve.cat conectado, el catalán deja de vivir en onereserve.es/ca/
+  if (CAT_LIVE && (p === '/ca' || p.startsWith('/ca/'))) {
+    const to = OLD[p] || p;
+    return res.redirect(301, CAT_ORIGIN + (to.replace(/^\/ca/, '') || '/'));
+  }
+  if (OLD[p]) return res.redirect(301, OLD[p]);
+  next();
+});
 
-  app.use(express.static(distPath, {
-    setHeaders: (res, filePath) => {
-      if (filePath.endsWith('.html')) {
-        // Never cache index.html to ensure users get the latest asset links
-        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-      } else if (filePath.match(/\.(js|css|png|jpg|jpeg|gif|ico|svg)$/)) {
-        // Cache static assets heavily as they are hashed
-        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-      }
-    }
-  }));
+const staticOpts = {
+  redirect: true,
+  setHeaders: (res, file) => {
+    if (file.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+    else res.setHeader('Cache-Control', 'public, max-age=3600');
+  },
+};
+const esStatic = express.static(ES, staticOpts);
+const catStatic = CAT_LIVE ? express.static(CAT, staticOpts) : null;
+app.use((req, res, next) => (isCat(req) ? catStatic : esStatic)(req, res, next));
 
-  app.get('*', (req, res) => {
-    // Also prevent caching for the fallback index.html
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-    res.sendFile(path.join(distPath, 'index.html'));
-  });
+// Lo que no existe vuelve a la portada de su idioma
+app.use((req, res) => {
+  if (req.method !== 'GET') return res.status(404).json({ ok: false, error: 'not_found' });
+  if (isCat(req)) return res.redirect(302, '/');
+  const m = req.path.match(/^\/(en|ca)(\/|$)/);
+  res.redirect(302, m && !(m[1] === 'ca' && CAT_LIVE) ? `/${m[1]}/` : '/');
+});
 
-  const host = process.env.HOST || '0.0.0.0';
-  const server = app.listen(port, host, () => {
-    console.log(`Server listening on ${host}:${port}`);
-    try {
-      console.log('Process info: pid=', process.pid, 'ppid=', process.ppid);
-      console.log('Env snapshot: PORT=', process.env.PORT, 'HOST=', process.env.HOST, 'NODE_ENV=', process.env.NODE_ENV);
-      const mem = process.memoryUsage();
-      console.log('Memory usage (rss/heapUsed/heapTotal):', mem.rss, mem.heapUsed, mem.heapTotal);
-    } catch (e) {
-      console.error('Error logging process info:', e && e.message ? e.message : e);
-    }
-  });
-
-  // Graceful logging on termination and error handling
-  process.on('SIGTERM', () => {
-    console.warn('Received SIGTERM, shutting down gracefully...');
-    try { server.close(() => console.log('HTTP server closed')); } catch (e) { console.error(e); }
-    process.exit(0);
-  });
-
-  process.on('SIGINT', () => {
-    console.warn('Received SIGINT, shutting down...');
-    try { server.close(() => console.log('HTTP server closed')); } catch (e) { console.error(e); }
-    process.exit(0);
-  });
-
-  process.on('uncaughtException', (err) => {
-    console.error('Uncaught exception:', err && err.stack ? err.stack : err);
-  });
-
-  process.on('unhandledRejection', (reason) => {
-    console.error('Unhandled rejection:', reason);
-  });
-}
-
-startServer();
+const host = process.env.HOST || '0.0.0.0';
+const server = app.listen(port, host, () => console.log(`Web de OneReserve en ${host}:${port} (catalán en ${CAT_LIVE ? 'onereserve.cat' : 'onereserve.es/ca'})`));
+if (DEV_CAT_PORT) app.listen(DEV_CAT_PORT, host);
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { server.close(); process.exit(0); });
+process.on('uncaughtException', (e) => console.error('Excepción no controlada:', e?.stack || e));
+process.on('unhandledRejection', (e) => console.error('Promesa rechazada:', e));
