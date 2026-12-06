@@ -65,65 +65,6 @@ ${tabla(['Quién', 'Fecha anterior', 'Fecha vigente'], [
 ${aviso('Este artículo es informativo y no sustituye el consejo de tu asesoría fiscal. Lo revisamos cuando cambia la norma.')}
 ${cta('¿Quieres ver cómo quedan tus tickets con VeriFactu?', 'Te lo enseñamos con los servicios y los precios de tu propio salón.', 'Solicitar demo gratuita')}`,
       },
-      {
-        key: 'booksy', slug: 'alternativa-a-booksy', cat: 'Comparativas', date: '2026-12-06', updated: '2026-12-06', mins: 6, color: 'lilac',
-        title: 'Alternativa a Booksy: cuándo te compensa tener tu propia app',
-        seoTitle: 'Alternativa a Booksy: precio, comisiones y app propia',
-        desc: 'Comparativa honesta entre Booksy y un programa con app propia: cuota mensual, comisión de Boost, de quién son las clientas y qué elegir según tu salón.',
-        body: `
-<p class="post-lead">Booksy es una buena herramienta para que te encuentre gente nueva. La pregunta no es si es buena o mala, sino qué pagas por cada cosa y de quién es la relación con tu clienta. Esta comparativa intenta ser justa: también decimos cuándo te conviene quedarte.</p>
-<h2>Dos modelos distintos</h2>
-<p><strong>Booksy es un marketplace:</strong> una app donde están tu salón y los de tu calle. Quien busca «peluquería cerca» te puede encontrar a ti… o al de al lado. A cambio, te da visibilidad.</p>
-<p><strong>OneReserve es tu programa y tu app:</strong> tus clientas llevan en el móvil una <a href="{f:app}">app con tu nombre y tu logo</a>, sin nadie más dentro. No te trae clientas desconocidas por sí sola; te ayuda a que las tuyas reserven, vuelvan y no falten.</p>
-<h2>Qué cuesta Booksy</h2>
-<p>Según la información pública de diciembre de 2026 para España (compruébala en su web, porque puede cambiar):</p>
-<ul>
-<li><strong>Cuota:</strong> 34,99 € al mes más IVA con una persona, y 8 € al mes más IVA por cada persona adicional del equipo.</li>
-<li><strong>Boost (opcional):</strong> sin cuota, pero con una comisión del 30 % sobre la primera visita de cada clienta nueva que llegue por esa vía, con un mínimo de 4 € y un máximo de 50 € más IVA. Las visitas siguientes no pagan.</li>
-<li><strong>Cobros por la app:</strong> los pagos móviles tienen su propia comisión por transacción.</li>
-</ul>
-<p>Con un equipo de cinco personas, la cuota ronda los 67 € al mes más IVA antes de Boost. No es caro ni barato en sí mismo: depende de cuántas clientas nuevas te trae de verdad.</p>
-<h2>Comparativa punto por punto</h2>
-${tabla(['', 'Booksy', 'OneReserve'], [
-          ['Modelo', 'Marketplace compartido con otros salones', 'Tu propia app y tu web de reservas, solo con tu marca'],
-          ['Clientas nuevas', 'Te da visibilidad dentro de su app', 'Las traes tú: Google, Instagram, boca a boca'],
-          ['Comisión por reserva', '30 % de la primera visita si activas Boost', 'Sin comisiones por reserva'],
-          ['Cuota', 'Por persona del equipo', 'A la medida de tu negocio'],
-          ['Dónde reserva tu clienta', 'En la app de Booksy, junto a otros salones', 'En tu app, tu web o tu Instagram'],
-        ])}
-<p>Además de la agenda y la reserva, en OneReserve tienes en el mismo programa:</p>
-<ul>
-<li><a href="{f:avisos}">Recordatorios por WhatsApp</a> en el idioma de cada clienta.</li>
-<li><a href="{f:firma}">Firma de consentimientos y documentos</a> en la tablet o a distancia, guardados en la ficha.</li>
-<li><a href="{f:caja}">Caja</a>, <a href="{f:bonos}">bonos y tarjetas regalo</a> y <a href="{f:facturas}">facturación preparada para VeriFactu</a>.</li>
-<li>Programa y soporte en castellano y en catalán, y la puesta en marcha hecha por nosotros con tus servicios y tu equipo.</li>
-</ul>
-<p>Pregunta a Booksy por cada uno de estos puntos antes de decidir: lo justo es comparar con lo que ofrecen hoy.</p>
-<h2>Cuándo te conviene quedarte en Booksy</h2>
-<ul>
-<li>Acabas de abrir y necesitas que te descubran: el marketplace hace ese trabajo.</li>
-<li>Trabajas sola o sois dos, con una carta de servicios sencilla, y la cuota te sale a cuenta.</li>
-<li>Tu clientela es joven y ya tiene la app instalada.</li>
-</ul>
-<h2>Cuándo compensa cambiar</h2>
-<ul>
-<li><strong>Tu agenda la llenan clientas de siempre.</strong> Si el 90 % ya te conoce, estás pagando por una visibilidad que no usas.</li>
-<li><strong>No quieres que tu clienta vea a tu competencia</strong> cada vez que abre la app para reservar contigo.</li>
-<li><strong>El equipo crece</strong> y pagar por persona empieza a notarse.</li>
-<li><strong>Necesitas más que la agenda:</strong> bonos de sesiones, consentimientos firmados, stock, comisiones del equipo o facturación.</li>
-<li><strong>Atiendes en catalán</strong> o tienes clientela extranjera y quieres que cada aviso le llegue en su idioma.</li>
-</ul>
-<h2>Cómo cambiar sin perder clientas</h2>
-<ol>
-<li><strong>Exporta tu lista de clientas</strong> y tus citas futuras antes de dar ningún paso.</li>
-<li><strong>Convive unas semanas con los dos:</strong> las citas ya dadas se quedan donde están y las nuevas entran en el programa nuevo.</li>
-<li><strong>Cambia el enlace de reserva</strong> de Instagram, Google y tu web el mismo día.</li>
-<li><strong>Avisa a tus clientas</strong> con un mensaje corto y el enlace de tu nueva app.</li>
-<li><strong>Da de baja la cuenta antigua</strong> cuando ya no quede ninguna cita pendiente en ella.</li>
-</ol>
-${aviso('Booksy es una marca de Booksy International. Los precios citados son los publicados para España en diciembre de 2026 y pueden haber cambiado; esta comparativa la escribe OneReserve y, como es lógico, tenemos nuestra opinión.')}
-${cta('¿Lo vemos con los números de tu salón?', 'En la demo calculamos contigo qué pagas hoy y qué pagarías, sin compromiso.', 'Solicitar demo gratuita')}`,
-      },
     ],
   },
   ca: {
@@ -184,65 +125,6 @@ ${tabla(['Qui', 'Data anterior', 'Data vigent'], [
 <p>Un full de càlcul que només serveix per escriure i imprimir la factura és en una zona grisa; si fa càlculs i desa les dades, es considera un sistema de facturació i hauria de complir. Per a un negoci amb caixa diària no és una opció realista.</p>
 ${aviso('Aquest article és informatiu i no substitueix el consell de la teva assessoria fiscal. El revisem quan canvia la norma.')}
 ${cta('Vols veure com queden els teus tiquets amb VeriFactu?', 'T’ho ensenyem amb els serveis i els preus del teu propi saló.', 'Sol·licitar demo gratuïta')}`,
-      },
-      {
-        key: 'booksy', slug: 'alternativa-a-booksy', cat: 'Comparatives', date: '2026-12-06', updated: '2026-12-06', mins: 6, color: 'lilac',
-        title: 'Alternativa a Booksy: quan et compensa tenir la teva pròpia app',
-        seoTitle: 'Alternativa a Booksy: preu, comissions i app pròpia',
-        desc: 'Comparativa honesta entre Booksy i un programa amb app pròpia: quota mensual, comissió de Boost, de qui són les clientes i què triar segons el teu saló.',
-        body: `
-<p class="post-lead">Booksy és una bona eina perquè et trobi gent nova. La pregunta no és si és bona o dolenta, sinó què pagues per cada cosa i de qui és la relació amb la teva clienta. Aquesta comparativa intenta ser justa: també diem quan et convé quedar-t’hi.</p>
-<h2>Dos models diferents</h2>
-<p><strong>Booksy és un marketplace:</strong> una app on hi ha el teu saló i els del teu carrer. Qui busca «perruqueria a prop» et pot trobar a tu… o al del costat. A canvi, et dona visibilitat.</p>
-<p><strong>OneReserve és el teu programa i la teva app:</strong> les teves clientes porten al mòbil una <a href="{f:app}">app amb el teu nom i el teu logo</a>, sense ningú més a dins. No et porta clientes desconegudes tota sola; t’ajuda que les teves reservin, tornin i no fallin.</p>
-<h2>Què costa Booksy</h2>
-<p>Segons la informació pública del desembre de 2026 per a Espanya (comprova-la al seu web, perquè pot canviar):</p>
-<ul>
-<li><strong>Quota:</strong> 34,99 € al mes més IVA amb una persona, i 8 € al mes més IVA per cada persona addicional de l’equip.</li>
-<li><strong>Boost (opcional):</strong> sense quota, però amb una comissió del 30 % sobre la primera visita de cada clienta nova que arribi per aquesta via, amb un mínim de 4 € i un màxim de 50 € més IVA. Les visites següents no paguen.</li>
-<li><strong>Cobraments per l’app:</strong> els pagaments mòbils tenen la seva pròpia comissió per transacció.</li>
-</ul>
-<p>Amb un equip de cinc persones, la quota ronda els 67 € al mes més IVA abans de Boost. No és car ni barat en si mateix: depèn de quantes clientes noves et porta de debò.</p>
-<h2>Comparativa punt per punt</h2>
-${tabla(['', 'Booksy', 'OneReserve'], [
-          ['Model', 'Marketplace compartit amb altres salons', 'La teva pròpia app i el teu web de reserves, només amb la teva marca'],
-          ['Clientes noves', 'Et dona visibilitat dins la seva app', 'Les portes tu: Google, Instagram, boca-orella'],
-          ['Comissió per reserva', '30 % de la primera visita si actives Boost', 'Sense comissions per reserva'],
-          ['Quota', 'Per persona de l’equip', 'A la mida del teu negoci'],
-          ['On reserva la teva clienta', 'A l’app de Booksy, al costat d’altres salons', 'A la teva app, el teu web o el teu Instagram'],
-        ])}
-<p>A més de l’agenda i la reserva, a OneReserve tens al mateix programa:</p>
-<ul>
-<li><a href="{f:avisos}">Recordatoris per WhatsApp</a> en l’idioma de cada clienta.</li>
-<li><a href="{f:firma}">Signatura de consentiments i documents</a> a la tauleta o a distància, desats a la fitxa.</li>
-<li><a href="{f:caja}">Caixa</a>, <a href="{f:bonos}">bons i targetes regal</a> i <a href="{f:facturas}">facturació preparada per a VeriFactu</a>.</li>
-<li>Programa i suport en català i en castellà, i la posada en marxa feta per nosaltres amb els teus serveis i el teu equip.</li>
-</ul>
-<p>Pregunta a Booksy per cadascun d’aquests punts abans de decidir: el que és just és comparar amb el que ofereixen avui.</p>
-<h2>Quan et convé quedar-te a Booksy</h2>
-<ul>
-<li>Acabes d’obrir i necessites que et descobreixin: el marketplace fa aquesta feina.</li>
-<li>Treballes sola o sou dues, amb una carta de serveis senzilla, i la quota et surt a compte.</li>
-<li>La teva clientela és jove i ja té l’app instal·lada.</li>
-</ul>
-<h2>Quan compensa canviar</h2>
-<ul>
-<li><strong>L’agenda te l’omplen clientes de sempre.</strong> Si el 90 % ja et coneix, estàs pagant per una visibilitat que no fas servir.</li>
-<li><strong>No vols que la teva clienta vegi la competència</strong> cada vegada que obre l’app per reservar amb tu.</li>
-<li><strong>L’equip creix</strong> i pagar per persona es comença a notar.</li>
-<li><strong>Necessites més que l’agenda:</strong> bons de sessions, consentiments signats, estoc, comissions de l’equip o facturació.</li>
-<li><strong>Atens en català</strong> o tens clientela estrangera i vols que cada avís li arribi en el seu idioma.</li>
-</ul>
-<h2>Com canviar sense perdre clientes</h2>
-<ol>
-<li><strong>Exporta la llista de clientes</strong> i les cites futures abans de fer cap pas.</li>
-<li><strong>Conviu unes setmanes amb tots dos:</strong> les cites ja donades es queden on són i les noves entren al programa nou.</li>
-<li><strong>Canvia l’enllaç de reserva</strong> d’Instagram, Google i el teu web el mateix dia.</li>
-<li><strong>Avisa les teves clientes</strong> amb un missatge curt i l’enllaç de la teva nova app.</li>
-<li><strong>Dona de baixa el compte antic</strong> quan ja no hi quedi cap cita pendent.</li>
-</ol>
-${aviso('Booksy és una marca de Booksy International. Els preus citats són els publicats per a Espanya el desembre de 2026 i poden haver canviat; aquesta comparativa l’escriu OneReserve i, com és lògic, tenim la nostra opinió.')}
-${cta('Ho mirem amb els números del teu saló?', 'A la demo calculem amb tu què pagues avui i què pagaries, sense compromís.', 'Sol·licitar demo gratuïta')}`,
       },
     ],
   },

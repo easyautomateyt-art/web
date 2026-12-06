@@ -384,7 +384,7 @@ const postPage = (c, p) => `<article><section class="hero" style="padding-top:64
   <p class="post-meta in d1">${c.blog.updated} <time datetime="${p.updated}">${fecha(c, p.updated)}</time> · ${p.mins} ${c.blog.read}</p>
   ${links(c, p.body)}
 </div></section></article>
-<section class="sec"><div class="wrap"><div class="sec-head rv"><h2 style="font-size:clamp(26px,3.2vw,38px)">${c.blog.other}</h2></div><div class="grid g2">${c.blog.posts.filter((x) => x.key !== p.key).map((x) => postCard(c, x)).join('')}</div></div></section>`;
+${c.blog.posts.length > 1 ? `<section class="sec"><div class="wrap"><div class="sec-head rv"><h2 style="font-size:clamp(26px,3.2vw,38px)">${c.blog.other}</h2></div><div class="grid g2">${c.blog.posts.filter((x) => x.key !== p.key).map((x) => postCard(c, x)).join('')}</div></div></section>` : band(c)}`;
 
 const cookiesPage = (c) => `<section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose"><h1 style="font-size:clamp(34px,4.4vw,52px);margin:0 0 30px">${c.x.policy.title}</h1>${c.x.policy.html.replace('{privacy}', url(c, 'privacy'))}</div></section>`;
 
