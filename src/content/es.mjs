@@ -20,10 +20,10 @@ export default {
     bandT: '¿Lo vemos juntos?', bandP: 'Te enseñamos OneReserve con un negocio como el tuyo y te lo dejamos configurado.', bandS: 'Sin permanencia · Sin tarjeta de crédito · Soporte cercano',
   },
   m: {
-    today: 'Caja de hoy', online: 'Reserva online', payDeposit: 'Confirmar y pagar depósito', confirmed: 'Cita confirmada por WhatsApp', tomorrow: 'María G. · mañana 10:00',
+    today: 'Caja de hoy', online: 'Reserva online', payDeposit: 'Confirmar y pagar depósito', confirmed: 'Cita confirmada por la clienta', tomorrow: 'María G. · mañana 10:00',
     gift: 'TARJETA REGALO', giftSold: 'Vendida desde tu web', cutColor: 'Corte + color', highlights: 'Mechas', nails: 'Manicura gel', facial: 'Limpieza facial', laser: 'Depilación láser',
     newBooking: 'Nueva reserva online · 17:30', mask: 'Mascarilla reparadora', giftLine: 'Tarjeta regalo', charged: 'Cobrado',
-    waMsg: 'Hola María, te recordamos tu cita de mañana a las 10:00 para Corte + color.', waReply: 'Confirmo, gracias', waDone: 'Cita confirmada en la agenda',
+    waMsg: 'Hola María, te recordamos tu cita de mañana a las 10:00 para Corte + color. Confírmala o cámbiala aquí 👉 tusalon.app/cita', waReply: 'Confirmada, ¡allí estaré!', waDone: 'Cita confirmada desde el enlace',
     webH: 'Reserva online las 24 horas', webP: 'Tu clienta elige servicio, profesional y hora desde el móvil. Tú te encuentras la cita ya en la agenda.',
     tabs: ['Agenda', 'Reserva online', 'Caja', 'WhatsApp'],
     bono: 'Bono 5 sesiones', bonoLeft: 'Quedan 3 sesiones', invoice: 'Factura F-2026-0412', invoiceSent: 'Enviada a VeriFactu', stockLow: 'Stock bajo: tinte 7.1', stockOrder: 'Añadido al pedido',
@@ -80,7 +80,7 @@ export default {
     { id: 'avisos', slug: 'avisos-whatsapp', name: 'Avisos por WhatsApp', short: 'Confirmaciones y recordatorios automáticos',
       title: 'Menos citas olvidadas, sin escribir un solo mensaje', lead: 'OneReserve avisa a tus clientas por WhatsApp y por email en el momento justo, con tu nombre y tus textos.',
       blocks: [
-        { h: 'Antes de la cita', p: 'La clienta recibe todo lo que necesita y tú sabes si va a venir.', items: ['Confirmación al reservar', 'Recordatorio el día antes, a la hora que elijas', 'Botón para confirmar o cancelar desde el mensaje', 'Enlace para añadir la cita a su calendario'] },
+        { h: 'Antes de la cita', p: 'La clienta recibe todo lo que necesita y tú sabes si va a venir.', items: ['Confirmación al reservar', 'Recordatorio el día antes, a la hora que elijas', 'Enlace a tu app para confirmar, cambiar o cancelar la cita', 'Enlace para añadir la cita a su calendario'] },
         { h: 'Después de la cita', p: 'El seguimiento que siempre quisiste hacer y nunca hay tiempo.', items: ['Mensaje de agradecimiento y petición de reseña en Google', 'Aviso de «ya te toca» según el servicio: color, mechas, repaso…', 'Felicitación de cumpleaños', 'Mensaje a quien hace tiempo que no viene'] },
         { h: 'A tu manera', p: 'Tú decides qué se envía, cuándo y con qué palabras.', items: ['Textos editables en castellano y en catalán', 'Avisos distintos según el servicio', 'Avisos internos para ti y tu equipo cuando entra una reserva', 'Historial de lo que se ha enviado a cada clienta'] },
       ], also: ['reserva', 'marketing', 'clientes'] },

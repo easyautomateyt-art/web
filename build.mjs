@@ -14,6 +14,7 @@ import seguimiento from './src/seguimiento.mjs';
 import seo from './src/content/seo.mjs';
 import firma from './src/content/firma.mjs';
 import blog from './src/content/blog.mjs';
+import chatbot from './src/content/chatbot.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.argv.includes('--preview');
@@ -42,9 +43,10 @@ for (const c of langs) {
   Object.assign(av, { short: x.avisos.short, title: x.avisos.title, lead: x.avisos.lead });
   av.blocks.unshift(x.avisos.block);
   const fx = firma[c.lang];
-  c.hl.title = fx.hlTitle; c.hl.firma = fx.hl; c.fm = fx.mock;
-  seo[c.lang]['f:firma'] = fx.seo;
-  c.features = [x.app, av, fx.feature, ...c.features.filter((f) => f.id !== 'avisos')];
+  const bx = chatbot[c.lang];
+  c.hl.title = bx.hlTitle; c.hl.firma = fx.hl; c.fm = fx.mock; c.hl.bot = bx.hl; c.bm = bx.mock;
+  seo[c.lang]['f:firma'] = fx.seo; seo[c.lang]['f:chatbot'] = bx.seo;
+  c.features = [x.app, av, fx.feature, bx.feature, ...c.features.filter((f) => f.id !== 'avisos')];
   c.pricing.inc.unshift(...x.pricingInc, fx.pricingInc);
   c.home.faq[2] = x.faqApp;
   c.home.faq.splice(3, 0, x.faqLang, fx.faq);
@@ -81,6 +83,7 @@ const ICON = {
   facturas: svg('<path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/>'),
   stock: svg('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
   equipo: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  chatbot: svg('<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12.5v1M15 12.5v1M8 19l-2 3M16 19l2 3"/>'),
   firma: svg('<path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M9 17c1.5-3 2.5-3 3 0 .4-2 1.2-2 2 0h2"/>'),
 };
 const chev = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
@@ -212,15 +215,18 @@ const langsMock = () => `<div class="stack">${saludos.map(([l, t], i) => `<div c
 const highlights = (c, eyebrow) => `
 <section class="sec"><div class="wrap">
   <div class="sec-head center rv"><span class="eyebrow">${eyebrow || c.hl.eyebrow}</span><h2 style="max-width:860px;margin:0 auto">${c.hl.title}</h2></div>
-  <div class="grid g2">
+  <div class="grid g2 hl-grid">
     <a class="card hl c-lilac rv" href="${url(c, 'f:app')}"><div><h3>${c.hl.app.h}</h3><p>${c.hl.app.p}</p><ul class="checks">${c.hl.app.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${phoneMock(c)}</div></a>
     <a class="card hl c-mint rv" href="${url(c, 'f:avisos')}"><div><h3>${c.hl.lang.h}</h3><p>${c.hl.lang.p}</p><ul class="checks">${c.hl.lang.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${langsMock()}</div></a>
-    <a class="card hl wide c-peach rv" href="${url(c, 'f:firma')}"><div><h3>${c.hl.firma.h}</h3><p>${c.hl.firma.p}</p><ul class="checks">${c.hl.firma.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${signMock(c)}</div></a>
+    <a class="card hl c-peach rv" href="${url(c, 'f:firma')}"><div><h3>${c.hl.firma.h}</h3><p>${c.hl.firma.p}</p><ul class="checks">${c.hl.firma.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${signMock(c)}</div></a>
+    <a class="card hl c-sun rv" href="${url(c, 'f:chatbot')}"><div><h3>${c.hl.bot.h}</h3><p>${c.hl.bot.p}</p><ul class="checks">${c.hl.bot.items.map((x) => `<li>${x}</li>`).join('')}</ul><span class="more">${c.ui.more} <span>→</span></span></div><div class="hl-m">${botMock(c)}</div></a>
   </div>
 </div></section>`;
 const signMock = (c) => `<div class="sdoc"><strong>${c.fm.doc}</strong><small>${c.fm.sub}</small><i></i><i style="width:86%"></i><i style="width:64%"></i><div class="sck">${tick.replace('width="36" height="36"', 'width="22" height="22"')}<span>${c.fm.line}</span></div><div class="sbox"><small>${c.fm.sign}</small><svg aria-hidden="true" viewBox="0 0 240 70" fill="none"><path d="M12 48c14-30 26-36 30-18 3 14-10 26-14 16-3-9 22-30 34-22 8 6-6 26 4 24 12-2 16-22 28-20 9 2 2 18 12 16 14-3 20-24 34-20 10 3 4 16 18 14 16-2 30-10 62-14" stroke="#0B1F1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><div class="sdone">${tick.replace('width="36" height="36"', 'width="28" height="28"')}<span><strong>${c.fm.done}</strong><small>${c.fm.when}</small></span></div></div>`;
+const botMock = (c) => `<div class="stack"><div class="bub me drop" style="animation-delay:.1s">${c.bm.q}</div><div class="bub drop" style="animation-delay:.8s">${c.bm.a}</div><div class="bub me drop" style="animation-delay:1.5s">${c.bm.r}</div>${note(c.bm.done, c.bm.when, 2.2, '#D9FAF6')}</div>`;
 const featureMock = (c, id) => ({
   firma: signMock(c),
+  chatbot: botMock(c),
   app: phoneMock(c),
   agenda: agendaMock(c),
   reserva: `<strong>${c.m.online}</strong><div style="height:14px"></div>${timesMock(c)}<div class="paybtn" style="margin-top:14px">${c.m.payDeposit}</div>`,

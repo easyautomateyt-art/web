@@ -20,10 +20,10 @@ export default {
     bandT: 'Ho mirem plegats?', bandP: 'T’ensenyem OneReserve amb un negoci com el teu i te’l deixem configurat.', bandS: 'Sense permanència · Sense targeta de crèdit · Suport proper',
   },
   m: {
-    today: 'Caixa d’avui', online: 'Reserva online', payDeposit: 'Confirmar i pagar el dipòsit', confirmed: 'Cita confirmada per WhatsApp', tomorrow: 'María G. · demà 10:00',
+    today: 'Caixa d’avui', online: 'Reserva online', payDeposit: 'Confirmar i pagar el dipòsit', confirmed: 'Cita confirmada per la clienta', tomorrow: 'María G. · demà 10:00',
     gift: 'TARGETA REGAL', giftSold: 'Venuda des del teu web', cutColor: 'Tall + color', highlights: 'Metxes', nails: 'Manicura de gel', facial: 'Neteja facial', laser: 'Depilació làser',
     newBooking: 'Nova reserva online · 17:30', mask: 'Mascareta reparadora', giftLine: 'Targeta regal', charged: 'Cobrat',
-    waMsg: 'Hola María, et recordem la teva cita de demà a les 10:00 per a Tall + color.', waReply: 'Confirmo, gràcies', waDone: 'Cita confirmada a l’agenda',
+    waMsg: 'Hola María, et recordem la teva cita de demà a les 10:00 per a Tall + color. Confirma-la o canvia-la aquí 👉 elteusalo.app/cita', waReply: 'Confirmada, allà seré!', waDone: 'Cita confirmada des de l’enllaç',
     webH: 'Reserva online les 24 hores', webP: 'La teva clienta tria servei, professional i hora des del mòbil. Tu et trobes la cita ja a l’agenda.',
     tabs: ['Agenda', 'Reserva online', 'Caixa', 'WhatsApp'],
     bono: 'Bo de 5 sessions', bonoLeft: 'Queden 3 sessions', invoice: 'Factura F-2026-0412', invoiceSent: 'Enviada a VeriFactu', stockLow: 'Estoc baix: tint 7.1', stockOrder: 'Afegit a la comanda',
@@ -80,7 +80,7 @@ export default {
     { id: 'avisos', slug: 'avisos-whatsapp', name: 'Avisos per WhatsApp', short: 'Confirmacions i recordatoris automàtics',
       title: 'Menys cites oblidades, sense escriure ni un sol missatge', lead: 'OneReserve avisa les teves clientes per WhatsApp i per correu en el moment just, amb el teu nom i els teus textos.',
       blocks: [
-        { h: 'Abans de la cita', p: 'La clienta rep tot el que necessita i tu saps si vindrà.', items: ['Confirmació en reservar', 'Recordatori el dia abans, a l’hora que triïs', 'Botó per confirmar o cancel·lar des del missatge', 'Enllaç per afegir la cita al seu calendari'] },
+        { h: 'Abans de la cita', p: 'La clienta rep tot el que necessita i tu saps si vindrà.', items: ['Confirmació en reservar', 'Recordatori el dia abans, a l’hora que triïs', 'Enllaç a la teva app per confirmar, canviar o cancel·lar la cita', 'Enllaç per afegir la cita al seu calendari'] },
         { h: 'Després de la cita', p: 'El seguiment que sempre has volgut fer i per al qual mai hi ha temps.', items: ['Missatge d’agraïment i petició de ressenya a Google', 'Avís de «ja et toca» segons el servei: color, metxes, repàs…', 'Felicitació d’aniversari', 'Missatge a qui fa temps que no ve'] },
         { h: 'A la teva manera', p: 'Tu decideixes què s’envia, quan i amb quines paraules.', items: ['Textos editables en català i en castellà', 'Avisos diferents segons el servei', 'Avisos interns per a tu i el teu equip quan entra una reserva', 'Historial del que s’ha enviat a cada clienta'] },
       ], also: ['reserva', 'marketing', 'clientes'] },

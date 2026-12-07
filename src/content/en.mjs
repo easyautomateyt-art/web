@@ -20,10 +20,10 @@ export default {
     bandT: 'Shall we look at it together?', bandP: 'We’ll show you OneReserve with a business like yours and leave it fully set up for you.', bandS: 'No lock-in · No credit card · Friendly, hands-on support',
   },
   m: {
-    today: 'Today’s takings', online: 'Online booking', payDeposit: 'Confirm and pay deposit', confirmed: 'Appointment confirmed by WhatsApp', tomorrow: 'María G. · tomorrow 10:00',
+    today: 'Today’s takings', online: 'Online booking', payDeposit: 'Confirm and pay deposit', confirmed: 'Appointment confirmed by the client', tomorrow: 'María G. · tomorrow 10:00',
     gift: 'GIFT CARD', giftSold: 'Sold from your website', cutColor: 'Cut + colour', highlights: 'Highlights', nails: 'Gel manicure', facial: 'Facial cleanse', laser: 'Laser hair removal',
     newBooking: 'New online booking · 17:30', mask: 'Repair mask', giftLine: 'Gift card', charged: 'Paid',
-    waMsg: 'Hi María, just a reminder of your appointment tomorrow at 10:00 for Cut + colour.', waReply: 'Confirmed, thanks', waDone: 'Appointment confirmed in the calendar',
+    waMsg: 'Hi María, just a reminder of your appointment tomorrow at 10:00 for Cut + colour. Confirm or change it here 👉 yoursalon.app/appointment', waReply: 'Confirmed, see you there!', waDone: 'Appointment confirmed from the link',
     webH: 'Online booking, 24 hours a day', webP: 'Your client picks the service, the team member and the time from her phone. You find the appointment already in your calendar.',
     tabs: ['Calendar', 'Online booking', 'Checkout', 'WhatsApp'],
     bono: '5-session package', bonoLeft: '3 sessions left', invoice: 'Invoice F-2026-0412', invoiceSent: 'Sent to VeriFactu', stockLow: 'Low stock: colour 7.1', stockOrder: 'Added to the order',
@@ -80,7 +80,7 @@ export default {
     { id: 'avisos', slug: 'whatsapp-reminders', name: 'WhatsApp reminders', short: 'Automatic confirmations and reminders',
       title: 'Fewer forgotten appointments, without writing a single message', lead: 'OneReserve messages your clients by WhatsApp and email at just the right moment, with your name and your wording.',
       blocks: [
-        { h: 'Before the appointment', p: 'The client gets everything she needs and you know whether she’s coming.', items: ['Confirmation when they book', 'Reminder the day before, at the time you choose', 'Button to confirm or cancel straight from the message', 'Link to add the appointment to their calendar'] },
+        { h: 'Before the appointment', p: 'The client gets everything she needs and you know whether she’s coming.', items: ['Confirmation when they book', 'Reminder the day before, at the time you choose', 'Link to your app to confirm, change or cancel the appointment', 'Link to add the appointment to their calendar'] },
         { h: 'After the appointment', p: 'The follow-up you always wanted to do and never have time for.', items: ['Thank-you message and request for a Google review', '“Time for your next visit” reminders by service: colour, highlights, touch-up…', 'Birthday greetings', 'A message to anyone who hasn’t been in for a while'] },
         { h: 'Your way', p: 'You decide what gets sent, when and in what words.', items: ['Editable wording in Spanish and Catalan', 'Different messages depending on the service', 'Internal alerts for you and your team when a booking comes in', 'History of what has been sent to each client'] },
       ], also: ['reserva', 'marketing', 'clientes'] },

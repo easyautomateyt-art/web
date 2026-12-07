@@ -69,7 +69,7 @@ ${cta('¿Quieres ver cómo quedan tus tickets con VeriFactu?', 'Te lo enseñamos
         key: 'ausencias', slug: 'reducir-citas-que-no-se-presentan', cat: 'Agenda', date: '2026-12-06', updated: '2026-12-06', mins: 6, color: 'peach',
         title: 'Cómo reducir las citas que no se presentan en tu salón',
         seoTitle: 'Cómo reducir las citas que no se presentan',
-        desc: 'Siete medidas para que tus clientas no falten a la cita: recordatorios por WhatsApp, confirmación en un toque, señal al reservar y una política de cancelación clara.',
+        desc: 'Siete medidas para que tus clientas no falten a la cita: recordatorios por WhatsApp con enlace para confirmar o cambiar, señal al reservar y una política de cancelación clara.',
         body: `
 <p class="post-lead">Un hueco de hora y media a las seis de la tarde no se recupera: ya no da tiempo a llenarlo y la profesional está pagada igual. La mayoría de las ausencias no son mala fe, son olvidos y cambios de última hora que nadie avisó. Eso tiene arreglo.</p>
 <h2>Primero, mide cuánto te cuesta</h2>
@@ -77,10 +77,10 @@ ${cta('¿Quieres ver cómo quedan tus tickets con VeriFactu?', 'Te lo enseñamos
 <p>Fíjate también en el patrón: qué servicios, qué días y si son clientas nuevas o de siempre. Lo habitual es que se concentren en las citas largas, en las primeras visitas y en las reservas hechas con mucha antelación.</p>
 <h2>1. Recuerda la cita por donde tu clienta sí mira</h2>
 <p>Un correo se queda sin abrir y un SMS se confunde con publicidad. El WhatsApp se lee. Un <a href="{f:avisos}">recordatorio automático por WhatsApp</a> el día antes, con la hora, el servicio y quién la atiende, evita la mayoría de los olvidos sin que nadie del equipo tenga que escribir un solo mensaje.</p>
-<h2>2. Pide confirmación en un toque</h2>
-<p>El recordatorio tiene que poder contestarse: «Confirmo» o «No puedo ir». Quien no puede venir te lo dice el día antes, cuando todavía puedes ofrecer ese hueco a otra persona, y no a la hora de la cita.</p>
+<h2>2. Pon en el recordatorio un enlace para confirmar o cambiar</h2>
+<p>El recordatorio tiene que servir para algo más que para leerlo. Con un enlace a <a href="{f:app}">tu app</a>, la clienta entra, ve su cita y la confirma, la cambia o la cancela ella sola; y si lo prefiere, te escribe por WhatsApp. Quien no puede venir te lo dice el día antes, cuando todavía puedes ofrecer ese hueco a otra persona, y no a la hora de la cita.</p>
 <h2>3. Pónselo fácil para cambiar la cita</h2>
-<p>Mucha gente no avisa porque le da apuro llamar o porque es de noche. Si puede cambiar o cancelar ella sola desde <a href="{f:app}">tu app</a> o desde el enlace del recordatorio, dentro del plazo que tú decidas, lo hace. Una cita movida es mucho mejor que una silla vacía.</p>
+<p>Mucha gente no avisa porque le da apuro llamar o porque es de noche. Si puede cambiar o cancelar ella sola desde tu app, dentro del plazo que tú decidas, lo hace. Una cita movida es mucho mejor que una silla vacía.</p>
 <h2>4. Cobra una señal en las citas que más duelen</h2>
 <p>No hace falta pedir señal para un corte de caballero. Sí para lo que te bloquea media tarde: color, mechas, tratamientos largos, láser, novias. Con la <a href="{f:reserva}">reserva online con señal</a>, la clienta paga una parte al reservar y esa cantidad se descuenta el día de la cita. Quien ha pagado no se olvida.</p>
 <p>Puedes ser selectiva: señal solo para ciertos servicios, solo para clientas nuevas o solo a partir de un importe.</p>
@@ -96,8 +96,10 @@ ${cta('¿Quieres ver cómo quedan tus tickets con VeriFactu?', 'Te lo enseñamos
 <li>Publica el hueco en tus historias de Instagram con el enlace de reserva.</li>
 <li>Aprovecha ese rato para lo que nunca hay tiempo: pedidos, redes o formación del equipo.</li>
 </ul>
+<h2>Un extra: que ningún mensaje se quede sin respuesta</h2>
+<p>Muchas citas se pierden antes de existir: alguien escribe a las once de la noche preguntando por una hora, nadie contesta hasta el día siguiente y ya ha reservado en otro sitio. Un <a href="{f:chatbot}">chatbot conectado a tu agenda</a> contesta en el momento, ofrece las horas libres de verdad y deja la cita cerrada.</p>
 <h2>Por dónde empezar</h2>
-<p>Si solo vas a hacer una cosa esta semana, que sea el recordatorio por WhatsApp con confirmación. Si vas a hacer dos, añade la señal en los servicios largos. Son las dos medidas que antes se notan en la agenda.</p>
+<p>Si solo vas a hacer una cosa esta semana, que sea el recordatorio por WhatsApp con el enlace para confirmar o cambiar. Si vas a hacer dos, añade la señal en los servicios largos. Son las dos medidas que antes se notan en la agenda.</p>
 ${cta('¿Quieres ver los recordatorios y la señal funcionando?', 'Te lo enseñamos con los servicios y los horarios de tu propio salón.', 'Solicitar demo gratuita')}`,
       },
     ],
@@ -165,7 +167,7 @@ ${cta('Vols veure com queden els teus tiquets amb VeriFactu?', 'T’ho ensenyem 
         key: 'ausencias', slug: 'reduir-cites-que-no-es-presenten', cat: 'Agenda', date: '2026-12-06', updated: '2026-12-06', mins: 6, color: 'peach',
         title: 'Com reduir les cites que no es presenten al teu saló',
         seoTitle: 'Com reduir les cites que no es presenten',
-        desc: 'Set mesures perquè les teves clientes no fallin a la cita: recordatoris per WhatsApp, confirmació en un toc, paga i senyal en reservar i una política de cancel·lació clara.',
+        desc: 'Set mesures perquè les teves clientes no fallin a la cita: recordatoris per WhatsApp amb enllaç per confirmar o canviar, paga i senyal en reservar i una política de cancel·lació clara.',
         body: `
 <p class="post-lead">Un forat d’hora i mitja a les sis de la tarda no es recupera: ja no hi ha temps d’omplir-lo i la professional cobra igual. La majoria de les absències no són mala fe, són oblits i canvis d’última hora que ningú ha avisat. Això té solució.</p>
 <h2>Primer, mesura quant et costa</h2>
@@ -173,10 +175,10 @@ ${cta('Vols veure com queden els teus tiquets amb VeriFactu?', 'T’ho ensenyem 
 <p>Fixa’t també en el patró: quins serveis, quins dies i si són clientes noves o de sempre. El més habitual és que es concentrin en les cites llargues, en les primeres visites i en les reserves fetes amb molta antelació.</p>
 <h2>1. Recorda la cita per on la teva clienta sí que mira</h2>
 <p>Un correu es queda sense obrir i un SMS es confon amb publicitat. El WhatsApp es llegeix. Un <a href="{f:avisos}">recordatori automàtic per WhatsApp</a> el dia abans, amb l’hora, el servei i qui l’atén, evita la majoria dels oblits sense que ningú de l’equip hagi d’escriure ni un sol missatge.</p>
-<h2>2. Demana confirmació en un toc</h2>
-<p>El recordatori s’ha de poder contestar: «Confirmo» o «No hi puc anar». Qui no pot venir t’ho diu el dia abans, quan encara pots oferir aquest forat a una altra persona, i no a l’hora de la cita.</p>
+<h2>2. Posa al recordatori un enllaç per confirmar o canviar</h2>
+<p>El recordatori ha de servir per a alguna cosa més que per llegir-lo. Amb un enllaç a <a href="{f:app}">la teva app</a>, la clienta hi entra, veu la seva cita i la confirma, la canvia o la cancel·la ella sola; i si ho prefereix, t’escriu per WhatsApp. Qui no pot venir t’ho diu el dia abans, quan encara pots oferir aquest forat a una altra persona, i no a l’hora de la cita.</p>
 <h2>3. Posa-li fàcil canviar la cita</h2>
-<p>Molta gent no avisa perquè li fa cosa trucar o perquè és de nit. Si pot canviar o cancel·lar ella sola des de <a href="{f:app}">la teva app</a> o des de l’enllaç del recordatori, dins del termini que tu decideixis, ho fa. Una cita moguda és molt millor que una cadira buida.</p>
+<p>Molta gent no avisa perquè li fa cosa trucar o perquè és de nit. Si pot canviar o cancel·lar ella sola des de la teva app, dins del termini que tu decideixis, ho fa. Una cita moguda és molt millor que una cadira buida.</p>
 <h2>4. Cobra paga i senyal a les cites que més mal fan</h2>
 <p>No cal demanar paga i senyal per a un tall de cavaller. Sí per al que et bloqueja mitja tarda: color, metxes, tractaments llargs, làser, núvies. Amb la <a href="{f:reserva}">reserva online amb paga i senyal</a>, la clienta paga una part en reservar i aquesta quantitat es descompta el dia de la cita. Qui ha pagat no se n’oblida.</p>
 <p>Pots ser selectiva: paga i senyal només per a certs serveis, només per a clientes noves o només a partir d’un import.</p>
@@ -192,8 +194,10 @@ ${cta('Vols veure com queden els teus tiquets amb VeriFactu?', 'T’ho ensenyem 
 <li>Publica el forat a les teves històries d’Instagram amb l’enllaç de reserva.</li>
 <li>Aprofita aquesta estona per al que mai hi ha temps: comandes, xarxes o formació de l’equip.</li>
 </ul>
+<h2>Un extra: que cap missatge es quedi sense resposta</h2>
+<p>Moltes cites es perden abans d’existir: algú escriu a les onze de la nit preguntant per una hora, ningú contesta fins l’endemà i ja ha reservat en un altre lloc. Un <a href="{f:chatbot}">xatbot connectat a la teva agenda</a> contesta al moment, ofereix les hores lliures de debò i deixa la cita tancada.</p>
 <h2>Per on començar</h2>
-<p>Si només has de fer una cosa aquesta setmana, que sigui el recordatori per WhatsApp amb confirmació. Si n’has de fer dues, afegeix-hi la paga i senyal als serveis llargs. Són les dues mesures que abans es noten a l’agenda.</p>
+<p>Si només has de fer una cosa aquesta setmana, que sigui el recordatori per WhatsApp amb l’enllaç per confirmar o canviar. Si n’has de fer dues, afegeix-hi la paga i senyal als serveis llargs. Són les dues mesures que abans es noten a l’agenda.</p>
 ${cta('Vols veure els recordatoris i la paga i senyal funcionant?', 'T’ho ensenyem amb els serveis i els horaris del teu propi saló.', 'Sol·licitar demo gratuïta')}`,
       },
     ],
