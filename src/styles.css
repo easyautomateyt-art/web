@@ -186,6 +186,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);padding:60px 0 40px;fon
 
 @media (max-width:1240px){.hero .fc{display:none}}
 /* cabecera en pantallas medianas: todo en una línea sin cortar «Solicitar demo» */
+@media (min-width:1021px){.right .btn{white-space:nowrap}}
 @media (min-width:1021px) and (max-width:1279px){.nav{gap:8px 14px}.menu{gap:0}.menu>a,.menu>.has>button{padding:12px 9px;font-size:14.5px}.right{gap:8px}.langs a{padding:7px 8px}.right .btn{padding-left:16px;padding-right:16px}.logo img{height:28px}}
 @media (max-width:1020px){
  .burger{display:block}
