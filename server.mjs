@@ -107,8 +107,13 @@ app.use((req, res, next) => {
   next();
 });
 
+// Sin ETag ni Last-Modified: al desplegar, todos los archivos quedan con fecha de 1980, y el ETag de serve-static
+// (tamaño + fecha) no cambiaba si una página nueva medía lo mismo que la anterior: el navegador recibía «304, no ha
+// cambiado» y seguía con la página vieja. Así cada visita descarga el HTML actual; CSS, JS y logo llevan ?v= propio.
 const staticOpts = {
   redirect: true,
+  etag: false,
+  lastModified: false,
   setHeaders: (res, file) => {
     if (file.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
     else res.setHeader('Cache-Control', 'public, max-age=3600');
