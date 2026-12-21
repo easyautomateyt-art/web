@@ -112,7 +112,7 @@ const megaGroups = (c) => {
 
 const header = (c, id) => `
 <header class="top"><div class="wrap nav">
-  <a class="logo" href="${url(c, 'home')}" aria-label="OneReserve">one<span>reserve</span></a>
+  <a class="logo" href="${url(c, 'home')}"><img src="/assets/logo.png" alt="OneReserve" width="404" height="71" fetchpriority="high"></a>
   <button class="burger" aria-label="${c.ui.menu}" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="menu" aria-label="${c.ui.menu}">
     <div class="has"><button aria-expanded="false" aria-haspopup="true">${c.ui.solutions} ${chev}</button>
@@ -151,7 +151,7 @@ const band = (c) => `
 const footer = (c) => `
 <footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="logo" href="${url(c, 'home')}">one<span>reserve</span></a><p style="margin-top:14px;color:var(--mut);max-width:300px">${c.ui.footTag}</p><p style="margin-top:14px"><a href="mailto:${MAIL}">${MAIL}</a></p></div>
+    <div><a class="logo" href="${url(c, 'home')}"><img src="/assets/logo.png" alt="OneReserve" width="404" height="71" loading="lazy"></a><p style="margin-top:14px;color:var(--mut);max-width:300px">${c.ui.footTag}</p><p style="margin-top:14px"><a href="mailto:${MAIL}">${MAIL}</a></p></div>
     <div><h4>${c.ui.footProduct}</h4>${c.features.map((f) => `<a href="${url(c, 'f:' + f.id)}">${f.name}</a>`).join('')}</div>
     <div><h4>${c.ui.footBusiness}</h4>${c.sectors.map((s) => `<a href="${url(c, 's:' + s.id)}">${s.name}</a>`).join('')}</div>
     <div><h4>${c.ui.footCompany}</h4><a href="${url(c, 'pricing')}">${c.ui.pricing}</a><a href="${url(c, 'about')}">${c.ui.about}</a>${c.blog ? `<a href="${url(c, 'blog')}">${c.blog.name}</a>` : ''}<a href="${url(c, 'contact')}">${c.ui.contact}</a><a href="${url(c, 'demo')}">${c.ui.demo}</a><a href="${APP_URL}">${c.ui.login}</a></div>
