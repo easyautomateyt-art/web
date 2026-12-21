@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import es from './src/content/es.mjs';
 import extra, { saludos } from './src/content/destacados.mjs';
 import legalText from './src/content/legal.mjs';
@@ -19,6 +20,10 @@ import preguntas from './src/content/preguntas.mjs';
 import imagenes from './src/content/imagenes-blog.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
+// Versión de cada archivo según su contenido: al cambiar, la dirección cambia y el navegador no usa la copia vieja
+// (el servidor guarda CSS, JS e imágenes una hora en caché).
+const ver = (f) => createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+const V = { css: ver('src/styles.css'), js: ver('src/app.js'), logo: ver('src/assets/logo.png') };
 const PREVIEW = process.argv.includes('--preview');
 // onereserve.cat todavía no apunta a este servidor: hasta entonces el catalán se sirve en onereserve.es/ca/.
 // Cuando el dominio .cat esté conectado, generar con --cat (el catalán pasa a la raíz de onereserve.cat).
@@ -112,7 +117,7 @@ const megaGroups = (c) => {
 
 const header = (c, id) => `
 <header class="top"><div class="wrap nav">
-  <a class="logo" href="${url(c, 'home')}"><img src="/assets/logo.png" alt="OneReserve" width="404" height="71" fetchpriority="high"></a>
+  <a class="logo" href="${url(c, 'home')}"><img src="/assets/logo.png?v=${V.logo}" alt="OneReserve" width="404" height="71" fetchpriority="high"></a>
   <button class="burger" aria-label="${c.ui.menu}" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="menu" aria-label="${c.ui.menu}">
     <div class="has"><button aria-expanded="false" aria-haspopup="true">${c.ui.solutions} ${chev}</button>
@@ -151,7 +156,7 @@ const band = (c) => `
 const footer = (c) => `
 <footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="logo" href="${url(c, 'home')}"><img src="/assets/logo.png" alt="OneReserve" width="404" height="71" loading="lazy"></a><p style="margin-top:14px;color:var(--mut);max-width:300px">${c.ui.footTag}</p><p style="margin-top:14px"><a href="mailto:${MAIL}">${MAIL}</a></p></div>
+    <div><a class="logo" href="${url(c, 'home')}"><img src="/assets/logo.png?v=${V.logo}" alt="OneReserve" width="404" height="71" loading="lazy"></a><p style="margin-top:14px;color:var(--mut);max-width:300px">${c.ui.footTag}</p><p style="margin-top:14px"><a href="mailto:${MAIL}">${MAIL}</a></p></div>
     <div><h4>${c.ui.footProduct}</h4>${c.features.map((f) => `<a href="${url(c, 'f:' + f.id)}">${f.name}</a>`).join('')}</div>
     <div><h4>${c.ui.footBusiness}</h4>${c.sectors.map((s) => `<a href="${url(c, 's:' + s.id)}">${s.name}</a>`).join('')}</div>
     <div><h4>${c.ui.footCompany}</h4><a href="${url(c, 'pricing')}">${c.ui.pricing}</a><a href="${url(c, 'about')}">${c.ui.about}</a>${c.blog ? `<a href="${url(c, 'blog')}">${c.blog.name}</a>` : ''}<a href="${url(c, 'contact')}">${c.ui.contact}</a><a href="${url(c, 'demo')}">${c.ui.demo}</a><a href="${APP_URL}">${c.ui.login}</a></div>
@@ -201,7 +206,7 @@ ${(() => { const p = id.startsWith('b:') && c.blog?.posts.find((x) => x.key === 
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v=${V.css}">
 ${ld(c, id, title, desc)}
 </head>
 <body>
@@ -209,7 +214,7 @@ ${header(c, id)}
 <main>${body}</main>
 ${footer(c)}${cookieBanner(c)}
 <script>window.OR_TRACK=${JSON.stringify({ ids: seguimiento, page: id.replace(/^[fs]:/, (m) => ({ 'f:': 'funcion-', 's:': 'sector-' }[m])), demo: url(c, 'demo'), app: APP_URL })}</script>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=${V.js}" defer></script>
 </body>
 </html>`;
 
