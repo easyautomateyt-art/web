@@ -12,7 +12,7 @@ export default {
   ui: {
     solutions: 'Solutions', features: 'Features', forBusiness: 'For your business', pricing: 'Pricing', about: 'About us', contact: 'Contact',
     login: 'Log in', demo: 'Request a demo', demoFree: 'Request a free demo', seeAction: 'See how it works', more: 'Learn more', allFeatures: 'See all features',
-    megaCtaT: 'Not sure where to start?', megaCtaP: 'We’ll show you in a demo', menu: 'Menu',
+    megaCtaT: 'Not sure where to start?', megaCtaP: 'We’ll show you in a demo', megaGroups: ['Bookings', 'Clients & loyalty', 'Payments & admin'],menu: 'Menu',
     also: 'You may also be interested in', includes: 'What’s included', madeFor: 'Made for',
     footTag: 'The management software for hair salons, beauty centres, nail salons and aesthetics clinics.',
     footProduct: 'Product', footBusiness: 'For your business', footCompany: 'OneReserve', legal: 'Legal notice', privacy: 'Privacy policy',

@@ -12,7 +12,7 @@ export default {
   ui: {
     solutions: 'Soluciones', features: 'Funciones', forBusiness: 'Para tu negocio', pricing: 'Precios', about: 'Nosotros', contact: 'Contacto',
     login: 'Acceder', demo: 'Solicitar demo', demoFree: 'Solicitar demo gratuita', seeAction: 'Ver cómo funciona', more: 'Saber más', allFeatures: 'Ver todas las funciones',
-    megaCtaT: '¿No sabes por dónde empezar?', megaCtaP: 'Te lo enseñamos en una demo', menu: 'Menú',
+    megaCtaT: '¿No sabes por dónde empezar?', megaCtaP: 'Te lo enseñamos en una demo', megaGroups: ['Citas y reservas', 'Clientas y fidelización', 'Cobros y gestión'], menu: 'Menú',
     also: 'También te puede interesar', includes: 'Qué incluye', madeFor: 'Hecho para',
     footTag: 'El programa de gestión para peluquerías, centros de belleza, salones de uñas y estética.',
     footProduct: 'Producto', footBusiness: 'Para tu negocio', footCompany: 'OneReserve', legal: 'Aviso legal', privacy: 'Política de privacidad',

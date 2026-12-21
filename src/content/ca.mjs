@@ -12,7 +12,7 @@ export default {
   ui: {
     solutions: 'Solucions', features: 'Funcions', forBusiness: 'Per al teu negoci', pricing: 'Preus', about: 'Nosaltres', contact: 'Contacte',
     login: 'Accedir', demo: 'Demanar demo', demoFree: 'Demanar demo gratuïta', seeAction: 'Mira com funciona', more: 'Saber-ne més', allFeatures: 'Veure totes les funcions',
-    megaCtaT: 'No saps per on començar?', megaCtaP: 'T’ho ensenyem en una demo', menu: 'Menú',
+    megaCtaT: 'No saps per on començar?', megaCtaP: 'T’ho ensenyem en una demo', megaGroups: ['Cites i reserves', 'Clientes i fidelització', 'Cobraments i gestió'],menu: 'Menú',
     also: 'També et pot interessar', includes: 'Què inclou', madeFor: 'Fet per a',
     footTag: 'El programa de gestió per a perruqueries, centres de bellesa, salons d’ungles i estètica.',
     footProduct: 'Producte', footBusiness: 'Per al teu negoci', footCompany: 'OneReserve', legal: 'Avís legal', privacy: 'Política de privacitat',

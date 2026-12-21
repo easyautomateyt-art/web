@@ -92,6 +92,22 @@ const tick = '<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"
 // ---------- piezas ----------
 const blobs = `<div class="blob" style="width:520px;height:520px;background:#B9F5EE;left:-120px;top:80px"></div><div class="blob" style="width:460px;height:460px;background:#E4DBFF;right:-100px;top:20px;animation-delay:-5s"></div><div class="blob" style="width:380px;height:380px;background:#FFE3D6;left:40%;top:460px;animation-delay:-9s"></div>`;
 
+// Funciones del menú de Soluciones, agrupadas en tres bloques (los nombres están en ui.megaGroups de cada idioma).
+// Una función nueva que no esté en ninguna lista cae en el último bloque, para que nunca desaparezca del menú.
+const MEGA_GROUPS = [
+  ['agenda', 'reserva', 'app', 'chatbot', 'avisos'],
+  ['clientes', 'firma', 'marketing', 'bonos'],
+  ['caja', 'facturas', 'stock', 'equipo'],
+];
+const megaGroups = (c) => {
+  const placed = new Set(MEGA_GROUPS.flat());
+  const rest = c.features.filter((f) => !placed.has(f.id));
+  return MEGA_GROUPS.map((ids, i) => ({
+    name: c.ui.megaGroups[i],
+    items: [...ids.map((id) => c.features.find((f) => f.id === id)).filter(Boolean), ...(i === MEGA_GROUPS.length - 1 ? rest : [])],
+  }));
+};
+
 const header = (c, id) => `
 <header class="top"><div class="wrap nav">
   <a class="logo" href="${url(c, 'home')}" aria-label="OneReserve">one<span>reserve</span></a>
@@ -99,9 +115,11 @@ const header = (c, id) => `
   <nav class="menu" aria-label="${c.ui.menu}">
     <div class="has"><button aria-expanded="false" aria-haspopup="true">${c.ui.solutions} ${chev}</button>
       <div class="mega">
-        <div><h4>${c.ui.features}</h4><div class="mega-grid">
-          ${c.features.map((f) => `<a class="mi" href="${url(c, 'f:' + f.id)}"><span class="ic">${ICON[f.id]}</span><span><strong>${f.name}</strong><small>${f.short}</small></span></a>`).join('')}
-        </div></div>
+        <div class="mega-cols">
+          ${megaGroups(c).map((g, i) => `<div class="mg mg${i + 1}"><h4>${g.name}</h4>
+            ${g.items.map((f) => `<a class="mi" href="${url(c, 'f:' + f.id)}"><span class="ic">${ICON[f.id]}</span><span><strong>${f.name}</strong><small>${f.short}</small></span></a>`).join('')}
+          </div>`).join('')}
+        </div>
         <div class="mega-side"><h4>${c.ui.forBusiness}</h4>
           ${c.sectors.map((s) => `<a class="sl" href="${url(c, 's:' + s.id)}">${s.name}</a>`).join('')}
           <a class="sl" href="${url(c, 'features')}" style="color:var(--teal)">${c.ui.allFeatures} →</a>
