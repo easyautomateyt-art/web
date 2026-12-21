@@ -200,4 +200,49 @@
       btn.disabled = false; btn.style.opacity = '';
     });
   });
+
+  // ---------- artículos del blog ----------
+  // Barra de lectura, apartado del índice en el que estás y botones para copiar los mensajes.
+  const art = d.querySelector('.art-body');
+  if (art) {
+    const bar = d.querySelector('.art-prog span');
+    const links = [...d.querySelectorAll('.art-toc a')];
+    const heads = links.map((a) => d.getElementById(a.hash.slice(1))).filter(Boolean);
+    let tick = false;
+    const onScroll = () => {
+      tick = false;
+      const r = art.getBoundingClientRect();
+      if (bar) bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) + ')';
+      let cur = -1;
+      heads.forEach((h, k) => { if (h.getBoundingClientRect().top < 140) cur = k; });
+      links.forEach((a, k) => a.classList.toggle('on', k === cur));
+    };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+    d.querySelectorAll('.art-tocm a').forEach((a) => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+    // Copia con la API del portapapeles y, si el navegador no la deja, con una caja de texto temporal.
+    const copiar = async (t) => {
+      try { await navigator.clipboard.writeText(t); return true; } catch (e) { /* sigue con el método antiguo */ }
+      const ta = d.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      d.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = d.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    };
+    d.querySelectorAll('.tpl-copy').forEach((b) => {
+      const txt = b.textContent;
+      b.hidden = false;
+      b.addEventListener('click', async () => {
+        const p = b.closest('.tpl').querySelector('.tpl-t');
+        if (!(await copiar(p.textContent))) { // sin permiso para copiar: deja el texto seleccionado para copiarlo a mano
+          const r = d.createRange(); r.selectNodeContents(p); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+          return;
+        }
+        b.textContent = b.dataset.ok + ' ✓';
+        setTimeout(() => { b.textContent = txt; }, 1800);
+      });
+    });
+  }
 })();

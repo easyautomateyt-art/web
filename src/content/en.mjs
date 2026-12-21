@@ -83,7 +83,8 @@ export default {
         { h: 'Before the appointment', p: 'The client gets everything she needs and you know whether she’s coming.', items: ['Confirmation when they book', 'Reminder the day before, at the time you choose', 'Link to your app to confirm, change or cancel the appointment', 'Link to add the appointment to their calendar'] },
         { h: 'After the appointment', p: 'The follow-up you always wanted to do and never have time for.', items: ['Thank-you message and request for a Google review', '“Time for your next visit” reminders by service: colour, highlights, touch-up…', 'Birthday greetings', 'A message to anyone who hasn’t been in for a while'] },
         { h: 'Your way', p: 'You decide what gets sent, when and in what words.', items: ['Editable wording in Spanish and Catalan', 'Different messages depending on the service', 'Internal alerts for you and your team when a booking comes in', 'History of what has been sent to each client'] },
-      ], also: ['reserva', 'marketing', 'clientes'] },
+        { h: 'And when clients ask for an appointment on WhatsApp', p: 'Many clients ask for a slot by messaging the salon’s WhatsApp. Reply with your <a href="{f:reserva}">online booking</a> link so they pick the time themselves, or let the <a href="{f:chatbot}">booking chatbot</a> answer and close the booking for you.', items: ['Your booking link, ready to paste into any reply', 'The appointment lands in the calendar and the client gets a WhatsApp confirmation', 'Only times that are really free are offered', 'With the chatbot, WhatsApp bookings get closed at night too'] },
+      ], also: ['reserva', 'chatbot', 'marketing'] },
     { id: 'caja', slug: 'checkout', name: 'Checkout and payments', short: 'Take payment in two taps and close a till that balances',
       title: 'Take payment in two taps, close the till in a minute', lead: 'Services, products, packages and gift cards on the same ticket. And at the end of the day, a till that balances.',
       blocks: [
@@ -95,6 +96,7 @@ export default {
       title: 'Packages and gift cards that sell themselves', lead: 'Get paid in advance, build loyalty and let your clients give your salon as a gift. At the front desk and from your website.',
       blocks: [
         { h: 'Session packages', p: 'Treatment packs with their own counter, with no notebooks or cardboard loyalty cards.', items: ['Packages for one service or several', 'Counter of sessions used and remaining', 'Expiry dates and payment in instalments', 'Clients see their sessions in their portal'] },
+        { h: 'Package ideas for every kind of salon', p: 'A package is anything the client pays for upfront and uses over several visits. These are the best sellers:', items: ['Hair: wash and blow-dry, colour or hair treatment packages', 'Beauty: laser hair removal, facial or body treatment packages', 'Nails: infill or gel manicure packages', 'Barbers: haircut or cut-and-beard packages'] },
         { h: 'Gift cards', p: 'The perfect gift, ready in a minute and with your branding.', items: ['For an amount or for a specific service', 'Online purchase: it arrives by email to the recipient', 'Redeem at checkout or when booking online', 'Gift card campaigns for Christmas, Valentine’s Day or Mother’s Day'] },
         { h: 'Memberships and clubs', p: 'Recurring income for your business.', items: ['Monthly subscriptions with sessions included', 'Membership fees collected by direct debit', 'Client credit balance', 'Report of packages sold and used'] },
       ], also: ['caja', 'reserva', 'marketing'] },
@@ -116,6 +118,7 @@ export default {
       title: 'Invoicing up to date, without having to think about it', lead: 'Receipts and invoices ready for VeriFactu, and all the information ready for your accountant.',
       blocks: [
         { h: 'Invoices in order', p: 'You comply with the regulation without changing the way you take payment.', items: ['Invoicing ready for VeriFactu', 'Series, numbering and corrective invoices', 'Invoice in the client’s name or her company’s', 'Invoice sent automatically by email'] },
+        { h: 'How it meets VeriFactu', p: 'It is salon software that already works the way Spain’s invoicing regulation requires, from the very first receipt.', items: ['Every receipt and invoice carries its QR code', 'Records are chained with a fingerprint: nothing is deleted or changed without a trace', 'Mistakes are fixed with a cancellation or a corrective invoice, and both are kept', 'No device to buy and no extra module to pay for'] },
         { h: 'Expenses and supplier invoices', p: 'What comes in and what goes out, in the same place.', items: ['Record of supplier invoices', 'Invoice details read automatically', 'Outstanding receivables and payables', 'Quarterly summary'] },
         { h: 'Your accountant, with their own access', p: 'No more sending paperwork at the end of the quarter.', items: ['A login for your accountant, limited to the accounts', 'Sales and invoice lists ready to export', 'Data prepared for the quarterly tax returns', 'Sales reports by service, product and team member'] },
       ], also: ['caja', 'stock', 'equipo'] },

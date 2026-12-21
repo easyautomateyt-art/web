@@ -12,7 +12,7 @@ export default {
   ui: {
     solutions: 'Soluciones', features: 'Funciones', forBusiness: 'Para tu negocio', pricing: 'Precios', about: 'Nosotros', contact: 'Contacto',
     login: 'Acceder', demo: 'Solicitar demo', demoFree: 'Solicitar demo gratuita', seeAction: 'Ver cómo funciona', more: 'Saber más', allFeatures: 'Ver todas las funciones',
-    megaCtaT: '¿No sabes por dónde empezar?', megaCtaP: 'Te lo enseñamos en una demo', megaGroups: ['Citas y reservas', 'Clientas y fidelización', 'Cobros y gestión'], menu: 'Menú',
+    megaCtaT: '¿No sabes por dónde empezar?', megaCtaP: 'Te lo enseñamos en una demo', megaGroups: ['Citas y reservas', 'Clientas y fidelización', 'Cobros y gestión'],menu: 'Menú',
     also: 'También te puede interesar', includes: 'Qué incluye', madeFor: 'Hecho para',
     footTag: 'El programa de gestión para peluquerías, centros de belleza, salones de uñas y estética.',
     footProduct: 'Producto', footBusiness: 'Para tu negocio', footCompany: 'OneReserve', legal: 'Aviso legal', privacy: 'Política de privacidad',
@@ -64,7 +64,7 @@ export default {
   },
   features: [
     { id: 'agenda', slug: 'agenda', name: 'Agenda', short: 'Tu equipo, cabinas y aparatos de un vistazo',
-      title: 'La agenda que ordena tu día', lead: 'Todas las citas de tu equipo en una sola pantalla, con los tiempos, las cabinas y los aparatos bien cuadrados.',
+      title: 'La agenda que ordena tu día', lead: 'Una agenda online con todas las citas de tu equipo en una sola pantalla, con los tiempos, las cabinas y los aparatos bien cuadrados.',
       blocks: [
         { h: 'Pensada para cómo se trabaja en un salón', p: 'Un color no es una cita seguida: tiene aplicación, exposición y acabado. La agenda lo entiende.', items: ['Vista por profesional, por día o por semana', 'Servicios por tramos: mientras actúa el tinte, la profesional queda libre', 'Varios servicios y varias profesionales en una misma cita', 'Citas de grupo y packs de varios servicios'] },
         { h: 'Sin solapes ni huecos imposibles', p: 'OneReserve comprueba que haya persona, cabina y aparato libres antes de dar una hora.', items: ['Cabinas y aparatos como recursos que se reservan con la cita', 'Horarios, turnos rotatorios y ausencias de cada profesional', 'Bloqueos para formación, descansos o mantenimiento', 'Mover o alargar una cita arrastrándola'] },
@@ -83,7 +83,8 @@ export default {
         { h: 'Antes de la cita', p: 'La clienta recibe todo lo que necesita y tú sabes si va a venir.', items: ['Confirmación al reservar', 'Recordatorio el día antes, a la hora que elijas', 'Enlace a tu app para confirmar, cambiar o cancelar la cita', 'Enlace para añadir la cita a su calendario'] },
         { h: 'Después de la cita', p: 'El seguimiento que siempre quisiste hacer y nunca hay tiempo.', items: ['Mensaje de agradecimiento y petición de reseña en Google', 'Aviso de «ya te toca» según el servicio: color, mechas, repaso…', 'Felicitación de cumpleaños', 'Mensaje a quien hace tiempo que no viene'] },
         { h: 'A tu manera', p: 'Tú decides qué se envía, cuándo y con qué palabras.', items: ['Textos editables en castellano y en catalán', 'Avisos distintos según el servicio', 'Avisos internos para ti y tu equipo cuando entra una reserva', 'Historial de lo que se ha enviado a cada clienta'] },
-      ], also: ['reserva', 'marketing', 'clientes'] },
+        { h: 'Y cuando te piden cita por WhatsApp', p: 'Muchas clientas piden hora escribiendo al WhatsApp del salón. Contéstales con tu enlace de <a href="{f:reserva}">reserva online</a> para que elijan la hora ellas, o deja que el <a href="{f:chatbot}">chatbot de citas</a> conteste y cierre la reserva por ti.', items: ['Tu enlace de reserva, listo para pegar en cualquier respuesta', 'La cita entra sola en la agenda y la clienta recibe su confirmación por WhatsApp', 'Solo se ofrecen las horas que de verdad están libres', 'Con el chatbot, las reservas por WhatsApp se cierran también de noche'] },
+      ], also: ['reserva', 'chatbot', 'marketing'] },
     { id: 'caja', slug: 'caja', name: 'Caja y cobros', short: 'Cobra en dos toques y cierra la caja cuadrada',
       title: 'Cobra en dos toques, cierra la caja en un minuto', lead: 'Servicios, productos, bonos y tarjetas regalo en un mismo ticket. Y al final del día, la caja cuadrada.',
       blocks: [
@@ -95,6 +96,7 @@ export default {
       title: 'Bonos y tarjetas regalo que se venden solos', lead: 'Cobra por adelantado, fideliza y deja que tus clientas regalen tu salón. En el mostrador y desde tu web.',
       blocks: [
         { h: 'Bonos de sesiones', p: 'Packs de tratamientos con su contador, sin libretas ni tarjetas de cartón.', items: ['Bonos de un servicio o de varios', 'Contador de sesiones gastadas y pendientes', 'Caducidad y pago a plazos', 'La clienta ve sus sesiones en su portal'] },
+        { h: 'Ideas de bonos para cada tipo de salón', p: 'Un bono es cualquier pack que la clienta paga por adelantado y gasta en varias visitas. Estos son los que más se venden:', items: ['Peluquería: bono de lavar y peinar, de color o de tratamientos capilares', 'Estética: bonos de depilación láser, limpiezas faciales o tratamientos corporales', 'Uñas: bono de rellenos o de manicuras semipermanentes', 'Barbería: bono de cortes o de corte y barba'] },
         { h: 'Tarjetas regalo', p: 'El regalo perfecto, listo en un minuto y con tu imagen.', items: ['Por importe o por servicio concreto', 'Compra online: le llega por email a quien la recibe', 'Canje en caja o al reservar por la web', 'Campañas de tarjetas regalo para Navidad, San Valentín o el Día de la Madre'] },
         { h: 'Cuotas y clubes', p: 'Ingresos recurrentes para tu negocio.', items: ['Suscripciones mensuales con sesiones incluidas', 'Cobro de cuotas por domiciliación bancaria', 'Saldo a favor de la clienta', 'Informe de bonos vendidos y consumidos'] },
       ], also: ['caja', 'reserva', 'marketing'] },
@@ -116,6 +118,7 @@ export default {
       title: 'Facturación al día, sin pensar en ella', lead: 'Tickets y facturas preparados para VeriFactu, y toda la información lista para tu gestoría.',
       blocks: [
         { h: 'Facturas en regla', p: 'Cumples la normativa sin cambiar tu forma de cobrar.', items: ['Facturación preparada para VeriFactu', 'Series, numeración y facturas rectificativas', 'Factura a nombre de la clienta o de su empresa', 'Envío automático de la factura por email'] },
+        { h: 'Cómo cumple con VeriFactu', p: 'Es un software de peluquería y estética que ya trabaja como pide el reglamento, desde el primer ticket. Te lo explicamos con calma en nuestra <a href="{b:verifactu}">guía de VeriFactu para peluquerías y centros de estética</a>.', items: ['Cada ticket y cada factura llevan su código QR', 'Los registros quedan encadenados con una huella: nada se borra ni se cambia sin dejar rastro', 'Los errores se corrigen con una anulación o una factura rectificativa, y quedan las dos', 'Sin comprar ningún aparato ni contratar un módulo aparte'] },
         { h: 'Gastos y facturas recibidas', p: 'Lo que entra y lo que sale, en el mismo sitio.', items: ['Registro de facturas de proveedores', 'Lectura automática de los datos de la factura', 'Cobros y pagos pendientes', 'Resumen del trimestre'] },
         { h: 'Tu gestoría, con acceso propio', p: 'Se acabó enviar papeles a final de trimestre.', items: ['Usuario para la gestoría, limitado a lo contable', 'Listados de ventas y facturas para exportar', 'Datos preparados para los modelos trimestrales', 'Informes de ventas por servicio, producto y profesional'] },
       ], also: ['caja', 'stock', 'equipo'] },
@@ -146,7 +149,7 @@ export default {
         { h: 'Reserva online con tu estilista', p: 'Tus clientas eligen a su profesional de siempre y la hora que les va bien.' },
       ], features: ['agenda', 'reserva', 'avisos', 'caja', 'stock', 'equipo'] },
     { id: 'belleza', slug: 'centros-de-belleza', name: 'Centros de belleza', short: 'Cabinas, aparatos y bonos de sesiones.', color: 'lilac',
-      title: 'Gestión experta para tu centro de belleza', lead: 'Coordina cabinas, aparatos y especialistas, vende bonos y fideliza con un seguimiento profesional.',
+      title: 'Gestión experta para tu centro de belleza', lead: 'Una sola agenda para tu centro de belleza: coordina cabinas, aparatos y especialistas, vende bonos y fideliza con un seguimiento profesional.',
       points: [
         { h: 'Cabinas y aparatos sin dobles reservas', p: 'Cada tratamiento reserva su cabina y su máquina. Si no están libres, no se ofrece la hora.' },
         { h: 'Bonos de tratamientos', p: 'Vende packs de sesiones y deja que el programa lleve la cuenta de las que quedan.' },
@@ -156,7 +159,7 @@ export default {
         { h: 'Tienda online propia', p: 'Vende la cosmética de mantenimiento con el mismo stock que tienes en el centro.' },
       ], features: ['agenda', 'bonos', 'reserva', 'clientes', 'stock', 'marketing'] },
     { id: 'unas', slug: 'salones-de-unas', name: 'Salones de uñas', short: 'Citas rápidas, una detrás de otra, sin solapes.', color: 'peach',
-      title: 'El programa para salones de uñas con la agenda llena', lead: 'Muchas citas, cortas y seguidas. OneReserve las encaja, las recuerda y las cobra sin que pierdas ritmo.',
+      title: 'El programa para salones de uñas con la agenda llena', lead: 'Para salones de uñas, centros de manicura y manicuristas. Muchas citas, cortas y seguidas: OneReserve las encaja, las recuerda y las cobra sin que pierdas ritmo.',
       points: [
         { h: 'Agenda al minuto', p: 'Duraciones exactas por servicio y por profesional para aprovechar cada hueco.' },
         { h: 'Reserva online desde Instagram', p: 'Convierte tus fotos en citas con un enlace en tu perfil.' },

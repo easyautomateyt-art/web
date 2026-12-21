@@ -64,7 +64,7 @@ export default {
   },
   features: [
     { id: 'agenda', slug: 'agenda', name: 'Agenda', short: 'El teu equip, cabines i aparells d’un cop d’ull',
-      title: 'L’agenda que t’ordena el dia', lead: 'Totes les cites del teu equip en una sola pantalla, amb els temps, les cabines i els aparells ben quadrats.',
+      title: 'L’agenda que t’ordena el dia', lead: 'Una agenda online amb totes les cites del teu equip en una sola pantalla, amb els temps, les cabines i els aparells ben quadrats.',
       blocks: [
         { h: 'Pensada per a com es treballa en un saló', p: 'Un color no és una cita seguida: té aplicació, exposició i acabat. L’agenda ho entén.', items: ['Vista per professional, per dia o per setmana', 'Serveis per trams: mentre el tint actua, la professional queda lliure', 'Diversos serveis i diverses professionals en una mateixa cita', 'Cites de grup i packs de diversos serveis'] },
         { h: 'Sense solapaments ni forats impossibles', p: 'OneReserve comprova que hi hagi persona, cabina i aparell lliures abans de donar una hora.', items: ['Cabines i aparells com a recursos que es reserven amb la cita', 'Horaris, torns rotatius i absències de cada professional', 'Bloquejos per a formació, descansos o manteniment', 'Mou o allarga una cita arrossegant-la'] },
@@ -83,7 +83,8 @@ export default {
         { h: 'Abans de la cita', p: 'La clienta rep tot el que necessita i tu saps si vindrà.', items: ['Confirmació en reservar', 'Recordatori el dia abans, a l’hora que triïs', 'Enllaç a la teva app per confirmar, canviar o cancel·lar la cita', 'Enllaç per afegir la cita al seu calendari'] },
         { h: 'Després de la cita', p: 'El seguiment que sempre has volgut fer i per al qual mai hi ha temps.', items: ['Missatge d’agraïment i petició de ressenya a Google', 'Avís de «ja et toca» segons el servei: color, metxes, repàs…', 'Felicitació d’aniversari', 'Missatge a qui fa temps que no ve'] },
         { h: 'A la teva manera', p: 'Tu decideixes què s’envia, quan i amb quines paraules.', items: ['Textos editables en català i en castellà', 'Avisos diferents segons el servei', 'Avisos interns per a tu i el teu equip quan entra una reserva', 'Historial del que s’ha enviat a cada clienta'] },
-      ], also: ['reserva', 'marketing', 'clientes'] },
+        { h: 'I quan et demanen cita per WhatsApp', p: 'Moltes clientes demanen hora escrivint al WhatsApp del saló. Contesta-les amb el teu enllaç de <a href="{f:reserva}">reserva online</a> perquè triïn l’hora elles, o deixa que el <a href="{f:chatbot}">xatbot de cites</a> contesti i tanqui la reserva per tu.', items: ['El teu enllaç de reserva, a punt per enganxar a qualsevol resposta', 'La cita entra sola a l’agenda i la clienta rep la confirmació per WhatsApp', 'Només s’ofereixen les hores que de debò estan lliures', 'Amb el xatbot, les reserves per WhatsApp es tanquen també de nit'] },
+      ], also: ['reserva', 'chatbot', 'marketing'] },
     { id: 'caja', slug: 'caixa', name: 'Caixa i cobraments', short: 'Cobra en dos tocs i tanca la caixa quadrada',
       title: 'Cobra en dos tocs, tanca la caixa en un minut', lead: 'Serveis, productes, bons i targetes regal en un mateix tiquet. I al final del dia, la caixa quadrada.',
       blocks: [
@@ -95,6 +96,7 @@ export default {
       title: 'Bons i targetes regal que es venen sols', lead: 'Cobra per avançat, fidelitza i deixa que les teves clientes regalin el teu saló. Al taulell i des del teu web.',
       blocks: [
         { h: 'Bons de sessions', p: 'Packs de tractaments amb el seu comptador, sense llibretes ni targetes de cartró.', items: ['Bons d’un servei o de diversos', 'Comptador de sessions gastades i pendents', 'Caducitat i pagament a terminis', 'La clienta veu les seves sessions al seu portal'] },
+        { h: 'Idees de bons per a cada tipus de saló', p: 'Un bo és qualsevol pack que la clienta paga per avançat i gasta en diverses visites. Aquests són els que més es venen:', items: ['Perruqueria: bo de rentar i pentinar, de color o de tractaments capil·lars', 'Estètica: bons de depilació làser, neteges facials o tractaments corporals', 'Ungles: bo de farciments o de manicures semipermanents', 'Barberia: bo de talls o de tall i barba'] },
         { h: 'Targetes regal', p: 'El regal perfecte, a punt en un minut i amb la teva imatge.', items: ['Per import o per servei concret', 'Compra online: arriba per correu a qui la rep', 'Bescanvi a caixa o en reservar pel web', 'Campanyes de targetes regal per Nadal, Sant Valentí o el Dia de la Mare'] },
         { h: 'Quotes i clubs', p: 'Ingressos recurrents per al teu negoci.', items: ['Subscripcions mensuals amb sessions incloses', 'Cobrament de quotes per domiciliació bancària', 'Saldo a favor de la clienta', 'Informe de bons venuts i consumits'] },
       ], also: ['caja', 'reserva', 'marketing'] },
@@ -116,6 +118,7 @@ export default {
       title: 'Facturació al dia, sense haver-hi de pensar', lead: 'Tiquets i factures preparats per a VeriFactu, i tota la informació a punt per a la teva gestoria.',
       blocks: [
         { h: 'Factures en regla', p: 'Compleixes la normativa sense canviar la teva manera de cobrar.', items: ['Facturació preparada per a VeriFactu', 'Sèries, numeració i factures rectificatives', 'Factura a nom de la clienta o de la seva empresa', 'Enviament automàtic de la factura per correu'] },
+        { h: 'Com compleix amb VeriFactu', p: 'És un programari de perruqueria i estètica que ja treballa com demana el reglament, des del primer tiquet. T’ho expliquem amb calma a la nostra <a href="{b:verifactu}">guia de VeriFactu per a perruqueries i centres d’estètica</a>.', items: ['Cada tiquet i cada factura porten el seu codi QR', 'Els registres queden encadenats amb una empremta: res s’esborra ni es canvia sense deixar rastre', 'Els errors es corregeixen amb una anul·lació o una factura rectificativa, i queden totes dues', 'Sense comprar cap aparell ni contractar cap mòdul a part'] },
         { h: 'Despeses i factures rebudes', p: 'El que entra i el que surt, al mateix lloc.', items: ['Registre de factures de proveïdors', 'Lectura automàtica de les dades de la factura', 'Cobraments i pagaments pendents', 'Resum del trimestre'] },
         { h: 'La teva gestoria, amb accés propi', p: 'S’ha acabat enviar papers a final de trimestre.', items: ['Usuari per a la gestoria, limitat a la part comptable', 'Llistats de vendes i factures per exportar', 'Dades preparades per als models trimestrals', 'Informes de vendes per servei, producte i professional'] },
       ], also: ['caja', 'stock', 'equipo'] },
@@ -146,7 +149,7 @@ export default {
         { h: 'Reserva online amb la teva estilista', p: 'Les teves clientes trien la seva professional de sempre i l’hora que els va bé.' },
       ], features: ['agenda', 'reserva', 'avisos', 'caja', 'stock', 'equipo'] },
     { id: 'belleza', slug: 'centres-de-bellesa', name: 'Centres de bellesa', short: 'Cabines, aparells i bons de sessions.', color: 'lilac',
-      title: 'Gestió experta per al teu centre de bellesa', lead: 'Coordina cabines, aparells i especialistes, ven bons i fidelitza amb un seguiment professional.',
+      title: 'Gestió experta per al teu centre de bellesa', lead: 'Una sola agenda per al teu centre de bellesa: coordina cabines, aparells i especialistes, ven bons i fidelitza amb un seguiment professional.',
       points: [
         { h: 'Cabines i aparells sense reserves dobles', p: 'Cada tractament reserva la seva cabina i la seva màquina. Si no estan lliures, l’hora no s’ofereix.' },
         { h: 'Bons de tractaments', p: 'Ven packs de sessions i deixa que el programa porti el compte de les que queden.' },
@@ -156,7 +159,7 @@ export default {
         { h: 'Botiga online pròpia', p: 'Ven la cosmètica de manteniment amb el mateix estoc que tens al centre.' },
       ], features: ['agenda', 'bonos', 'reserva', 'clientes', 'stock', 'marketing'] },
     { id: 'unas', slug: 'salons-d-ungles', name: 'Salons d’ungles', short: 'Cites ràpides, una darrere l’altra, sense solapaments.', color: 'peach',
-      title: 'El programa per a salons d’ungles amb l’agenda plena', lead: 'Moltes cites, curtes i seguides. OneReserve les encaixa, les recorda i les cobra sense que perdis el ritme.',
+      title: 'El programa per a salons d’ungles amb l’agenda plena', lead: 'Per a salons d’ungles, centres de manicura i manicuristes. Moltes cites, curtes i seguides: OneReserve les encaixa, les recorda i les cobra sense que perdis el ritme.',
       points: [
         { h: 'Agenda al minut', p: 'Durades exactes per servei i per professional per aprofitar cada forat.' },
         { h: 'Reserva online des d’Instagram', p: 'Converteix les teves fotos en cites amb un enllaç al teu perfil.' },

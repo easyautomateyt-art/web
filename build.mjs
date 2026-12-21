@@ -15,6 +15,8 @@ import seo from './src/content/seo.mjs';
 import firma from './src/content/firma.mjs';
 import blog from './src/content/blog.mjs';
 import chatbot from './src/content/chatbot.mjs';
+import preguntas from './src/content/preguntas.mjs';
+import imagenes from './src/content/imagenes-blog.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.argv.includes('--preview');
@@ -170,8 +172,9 @@ const ld = (c, id, title, desc) => {
   if (id === 'home') g.push(org, { '@type': 'WebSite', name: 'OneReserve', url: abs(c, 'home'), inLanguage: c.lang, publisher: { '@id': org['@id'] } },
     { '@type': 'SoftwareApplication', name: 'OneReserve', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, iOS, Android', url: abs(c, 'home'), description: c.meta.desc, inLanguage: c.lang, publisher: { '@id': org['@id'] } });
   else g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', 'OneReserve'], ...(id.startsWith('f:') ? [['features', c.ui.features]] : []), ...(post ? [['blog', c.blog.name]] : []), [id, title.replace(' | OneReserve', '')]].map(([k, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(c, k) })) });
-  if (post) g.push({ '@type': 'Article', headline: post.title, description: post.desc, datePublished: post.date, dateModified: post.updated, inLanguage: c.lang, mainEntityOfPage: abs(c, id), image: `${c.site}/assets/og-${c.lang}.png`, author: org, publisher: org });
-  if (id === 'home' || id === 'pricing') g.push({ '@type': 'FAQPage', mainEntity: c.home.faq.map((f) => ({ '@type': 'Question', name: strip(f.q), acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) });
+  if (post) g.push({ '@type': 'Article', headline: post.title, description: post.desc, datePublished: post.date, dateModified: post.updated, inLanguage: c.lang, mainEntityOfPage: abs(c, id), image: post.img ? [`${c.site}/assets/blog/${post.img}.${c.lang}.og.jpg`, `${c.site}/assets/blog/${post.img}.${c.lang}.webp`] : `${c.site}/assets/og-${c.lang}.png`, author: autor(c) ? { '@type': 'Person', name: autor(c).nombre, jobTitle: autor(c).cargo || undefined, description: autor(c).bio || undefined, worksFor: org } : org, publisher: org });
+  const faqs = id === 'home' || id === 'pricing' ? c.home.faq : preguntas[c.lang]?.[id];
+  if (faqs) g.push({ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: strip(f.q), acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) });
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g })}</script>`;
 };
 
@@ -192,9 +195,9 @@ const layout = (c, id, { title, desc, body, noindex }) => `<!doctype html>
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(c, id)}">
 ${langs.filter((l) => has(l, id)).map((l) => `<link rel="alternate" hreflang="${l.lang}" href="${abs(l, id)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${abs(es, id)}">`}
-<meta property="og:type" content="website"><meta property="og:site_name" content="OneReserve">
+${(() => { const p = id.startsWith('b:') && c.blog?.posts.find((x) => x.key === id.slice(2)); return p ? '<meta property="og:type" content="article"><meta name="robots" content="max-image-preview:large">' : '<meta property="og:type" content="website">'; })()}<meta property="og:site_name" content="OneReserve">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">${noindex ? '' : `<meta property="og:url" content="${abs(c, id)}">`}<meta property="og:locale" content="${{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB' }[c.lang]}">
-<meta property="og:image" content="${c.site}/assets/og-${c.lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${(() => { const p = id.startsWith('b:') && c.blog?.posts.find((x) => x.key === id.slice(2)); return p?.img ? `${c.site}/assets/blog/${p.img}.${c.lang}.og.jpg` : `${c.site}/assets/og-${c.lang}.png`; })()}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -331,7 +334,7 @@ const featurePage = (c, f) => `
 </div></section>
 <section class="sec"><div class="wrap">
   ${f.blocks.map((b, i) => `<div class="split rv ${i % 2 ? 'rev' : ''}" style="margin-bottom:90px">
-    <div><span class="big">0${i + 1}</span><h2>${b.h}</h2><p>${b.p}</p></div>
+    <div><span class="big">0${i + 1}</span><h2>${b.h}</h2><p class="lk">${links(c, b.p)}</p></div>
     <div class="mock-bg ${['c-mint', 'c-lilac', 'c-peach', 'c-sun'][i % 4]}"><ul class="checks" style="margin:0">${b.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>
   </div>`).join('')}
 </div></section>
@@ -339,6 +342,7 @@ const featurePage = (c, f) => `
   <div class="sec-head rv"><h2 style="font-size:clamp(26px,3.2vw,38px)">${c.ui.also}</h2></div>
   <div class="grid g3">${f.also.map((id) => featCard(c, c.features.find((x) => x.id === id))).join('')}</div>
 </div></section>
+${faqSec(c, 'f:' + f.id)}${blogSec(c, 'f:' + f.id)}
 ${band(c)}`;
 
 const sectorPage = (c, s) => `${pageHero(c, kw(c, 's:' + s.id, c.ui.madeFor + ' ' + s.name.toLowerCase()), s.title, s.lead, true, true)}
@@ -348,6 +352,7 @@ const sectorPage = (c, s) => `${pageHero(c, kw(c, 's:' + s.id, c.ui.madeFor + ' 
   <div class="grid g3">${s.features.map((id) => featCard(c, c.features.find((x) => x.id === id), 'c-white')).join('')}</div>
   <p class="rv" style="margin-top:26px"><a class="more" href="${url(c, 'features')}">${c.ui.allFeatures} <span>→</span></a></p>
 </div></section>
+${faqSec(c, 's:' + s.id)}${blogSec(c, 's:' + s.id)}
 ${band(c)}`;
 
 const pricing = (c) => `${pageHero(c, c.pricing.eyebrow, c.pricing.title, c.pricing.lead, false)}
@@ -399,16 +404,46 @@ const legalPage = (c, k) => `<section class="hero" style="padding-top:64px;text-
 
 const fecha = (c, d) => new Date(d + 'T12:00:00').toLocaleDateString(c.lang === 'ca' ? 'ca-ES' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 const links = (c, html) => html.replace(/\{([a-z]+(?::[a-z]+)?)\}/g, (m, id) => url(c, id));
-const postCard = (c, p) => `<a class="card rv c-${p.color}" href="${url(c, 'b:' + p.key)}"><span class="eyebrow" style="margin-bottom:12px">${p.cat}</span><h3 style="font-size:22px;letter-spacing:-.02em">${p.title}</h3><p style="color:#3D4F4D">${p.desc}</p><span class="more">${c.blog.more} <span>→</span></span></a>`;
+// Preguntas frecuentes propias de cada página de función y de sector (src/content/preguntas.mjs)
+const faqSec = (c, id) => { const q = preguntas[c.lang]?.[id]; return q ? `<section class="sec"><div class="wrap narrow"><div class="sec-head center rv"><h2>${c.home.faqT}</h2></div><div class="rv">${q.map((f) => `<details><summary>${f.q}</summary><p>${links(c, f.a)}</p></details>`).join('')}</div></div></section>` : ''; };
+// Artículos del blog que apoyan la página: los que la nombran en `pages` (como mucho dos, los primeros de la lista)
+const blogSec = (c, id) => { const ps = (c.blog?.posts || []).filter((p) => p.pages?.includes(id)).slice(0, 2); return ps.length ? `<section class="sec"><div class="wrap"><div class="sec-head rv"><h2 style="font-size:clamp(26px,3.2vw,38px)">${c.blog.related}</h2></div><div class="grid g2">${ps.map((p) => postCard(c, p)).join('')}</div></div></section>` : ''; };
+const postCard = (c, p) =>`<a class="card rv c-${p.color} post-card" href="${url(c, 'b:' + p.key)}">${p.img ? `<span class="post-card-img"><img src="/assets/blog/${p.img}.${c.lang}.thumb.webp" width="800" height="${Math.round(800 * imagenes[p.img + '.' + c.lang][1] / imagenes[p.img + '.' + c.lang][0])}" alt="" loading="lazy" decoding="async"></span>` : ''}<span class="eyebrow" style="margin-bottom:12px">${p.cat}</span><h3 style="font-size:22px;letter-spacing:-.02em">${p.title}</h3><p style="color:#3D4F4D">${p.desc}</p><span class="more">${c.blog.more} <span>→</span></span></a>`;
 const blogIndex = (c) => `${pageHero(c, c.blog.name, c.blog.h1, c.blog.lead, false)}
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="grid g2">${c.blog.posts.map((p) => postCard(c, p)).join('')}</div></div></section>`;
-const postPage = (c, p) => `<article><section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose post">
-  <p class="post-meta in"><a href="${url(c, 'blog')}">← ${c.blog.back}</a></p>
-  <h1 class="in" style="font-size:clamp(32px,4.2vw,50px);margin:0 0 18px"><span class="eyebrow">${p.cat}</span> ${p.title}</h1>
-  <p class="post-meta in d1">${c.blog.updated} <time datetime="${p.updated}">${fecha(c, p.updated)}</time> · ${p.mins} ${c.blog.read}</p>
-  ${links(c, p.body)}
-</div></section></article>
+// Quien firma los artículos (blog.mjs). Sin nombre no se muestra firma y en los datos estructurados firma OneReserve.
+const autor = (c) => (c.blog?.autor?.nombre ? c.blog.autor : null);
+const iniciales = (n) => n.split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
+// Ancla de cada apartado para el índice: «¿Cuál te conviene?» → cual-te-conviene
+const ancla = (s) => strip(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Artículo: cabecera, captura de portada, índice (al lado en escritorio, desplegable en el móvil), resumen tras la entradilla y autor al final.
+// En el cuerpo, {foto:nombre} se sustituye por la imagen src/assets/blog/nombre.<idioma>.webp (ver fig en blog.mjs).
+const postPage = (c, p) => {
+  const a = autor(c), toc = [];
+  let body = links(c, p.body)
+    .replace(/<h2>(.*?)<\/h2>/g, (m, t) => { const id = ancla(t); toc.push([id, strip(t)]); return `<h2 id="${id}">${t}</h2>`; })
+    .replace(/<img data-foto="([a-z0-9-]+)"/g, (m, n) => { const [w, h] = imagenes[`${n}.${c.lang}`]; return `<img src="/assets/blog/${n}.${c.lang}.webp" width="${w}" height="${h}" loading="lazy" decoding="async"`; });
+  if (p.resumen) body = body.replace(/(<p class="post-lead">[\s\S]*?<\/p>)/, `$1\n<div class="art-sum"><strong>${c.blog.sum}</strong><ul>${p.resumen.map((x) => `<li>${x}</li>`).join('')}</ul></div>`);
+  const lista = `<ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol>`;
+  const k = `${p.img}.${c.lang}`, [w, h] = imagenes[k] || [];
+  return `<div class="art-prog" aria-hidden="true"><span></span></div>
+<article class="art t-${p.color}"><div class="wrap art-grid">
+  <header class="art-head">
+    <a class="art-back in" href="${url(c, 'blog')}">← ${c.blog.back}</a>
+    <span class="art-cat in">${p.cat}</span>
+    <h1 class="in">${p.title}</h1>
+    <div class="art-meta in d1">${a ? `<span class="av" aria-hidden="true">${iniciales(a.nombre)}</span><span class="art-by"><strong>${a.nombre}</strong>${a.cargo ? `<span>${a.cargo}</span>` : ''}</span>` : ''}<span class="art-date">${c.blog.updated} <time datetime="${p.updated}">${fecha(c, p.updated)}</time><br>${p.mins} ${c.blog.read}</span></div>
+  </header>
+  ${p.img ? `<figure class="art-cover in d2"><div class="art-cover-in"><img src="/assets/blog/${k}.webp" width="${w}" height="${h}" alt="${p.imgAlt}" fetchpriority="high" decoding="async"></div>${p.imgCap ? `<figcaption>${p.imgCap}</figcaption>` : ''}</figure>` : ''}
+  <aside class="art-toc"><nav aria-label="${c.blog.toc}"><strong>${c.blog.toc}</strong>${lista}</nav></aside>
+  <div class="art-body post">
+    <details class="art-tocm"><summary>${c.blog.toc}</summary>${lista}</details>
+${body}
+    ${a ? `<div class="art-author"><span class="av" aria-hidden="true">${iniciales(a.nombre)}</span><div><small>${c.blog.by}</small><strong>${a.nombre}</strong>${a.cargo ? `<span>${a.cargo}</span>` : ''}${a.bio ? `<p>${a.bio}</p>` : ''}</div></div>` : ''}
+  </div>
+</div></article>
 ${c.blog.posts.length > 1 ? `<section class="sec"><div class="wrap"><div class="sec-head rv"><h2 style="font-size:clamp(26px,3.2vw,38px)">${c.blog.other}</h2></div><div class="grid g2">${c.blog.posts.filter((x) => x.key !== p.key).map((x) => postCard(c, x)).join('')}</div></div></section>` : band(c)}`;
+};
 
 const cookiesPage = (c) => `<section class="hero" style="padding-top:64px;text-align:left"><div class="wrap prose"><h1 style="font-size:clamp(34px,4.4vw,52px);margin:0 0 30px">${c.x.policy.title}</h1>${c.x.policy.html.replace('{privacy}', url(c, 'privacy'))}</div></section>`;
 
@@ -465,7 +500,7 @@ for (const [domain, urls] of Object.entries(sitemaps)) {
   const dir = path.join(out, domain);
   fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
   for (const f of ['styles.css', 'app.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(dir, 'assets', f));
-  for (const f of fs.readdirSync(path.join(ROOT, 'src/assets'))) fs.copyFileSync(path.join(ROOT, 'src/assets', f), path.join(dir, 'assets', f));
+  fs.cpSync(path.join(ROOT, 'src/assets'), path.join(dir, 'assets'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u) => `<url><loc>${u.loc}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${u.alt.map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(dir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: https://${domain}/sitemap.xml\n`);
 }

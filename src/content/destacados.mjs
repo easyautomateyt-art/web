@@ -18,7 +18,7 @@ export default {
     },
     app: {
       id: 'app', slug: 'app-para-tus-clientas', name: 'App para tus clientas', short: 'Tu propia app, con tu marca, en el móvil de tus clientas',
-      title: 'Tu propia app, en el móvil de tus clientas', lead: 'Una app con el nombre, el logo y los colores de tu negocio. Tus clientas reservan, consultan sus bonos y compran sin salir de tu marca.',
+      title: 'Tu propia app, en el móvil de tus clientas', lead: 'Una aplicación para pedir cita con el nombre, el logo y los colores de tu peluquería o salón. Tus clientas reservan, consultan sus bonos y compran sin salir de tu marca.',
       blocks: [
         { h: 'Es tu app, no la nuestra', p: 'Tus clientas ven tu negocio, no un directorio donde también está tu competencia.', items: ['Con tu nombre, tu logo y tus colores', 'Icono propio en la pantalla del móvil', 'Se instala desde un enlace o un código QR, sin buscar en ninguna tienda de apps', 'En el idioma de cada clienta'] },
         { h: 'Todo lo que tu clienta necesita', p: 'Lo que antes te pedían por WhatsApp, ahora lo hacen solas.', items: ['Reservar, cambiar o cancelar citas dentro de tus plazos', 'Ver sus próximas citas y su historial', 'Consultar bonos, sesiones pendientes y tarjetas regalo', 'Comprar bonos, tarjetas regalo y productos de tu tienda'] },
@@ -44,7 +44,7 @@ export default {
     },
     app: {
       id: 'app', slug: 'app-per-a-les-teves-clientes', name: 'App per a les teves clientes', short: 'La teva pròpia app, amb la teva marca, al mòbil de les clientes',
-      title: 'La teva pròpia app, al mòbil de les teves clientes', lead: 'Una app amb el nom, el logo i els colors del teu negoci. Les teves clientes reserven, consulten els seus bons i compren sense sortir de la teva marca.',
+      title: 'La teva pròpia app, al mòbil de les teves clientes', lead: 'Una aplicació per demanar cita amb el nom, el logo i els colors de la teva perruqueria o saló. Les teves clientes reserven, consulten els seus bons i compren sense sortir de la teva marca.',
       blocks: [
         { h: 'És la teva app, no la nostra', p: 'Les teves clientes veuen el teu negoci, no un directori on també hi ha la teva competència.', items: ['Amb el teu nom, el teu logo i els teus colors', 'Icona pròpia a la pantalla del mòbil', 'S’instal·la des d’un enllaç o un codi QR, sense buscar a cap botiga d’apps', 'En l’idioma de cada clienta'] },
         { h: 'Tot el que la teva clienta necessita', p: 'El que abans et demanaven per WhatsApp, ara ho fan soles.', items: ['Reservar, canviar o cancel·lar cites dins dels teus terminis', 'Veure les properes cites i l’historial', 'Consultar bons, sessions pendents i targetes regal', 'Comprar bons, targetes regal i productes de la teva botiga'] },
